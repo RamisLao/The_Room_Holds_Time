@@ -1,0 +1,192 @@
+// Events
+let events = [
+  {
+    type: "empty",
+    startTime: 0,
+    endTime: 6,
+    material: "fixed"
+  },
+  {
+    type: "wake",
+    startTime: 6,
+    endTime: 16.496,
+    material: "fixed"
+  },
+  {
+    type: "feed",
+    startTime: 16.496,
+    endTime: 51,
+    material: "fixed"
+  },
+  {
+    type: "empty",
+    startTime: 51,
+    endTime: 81,
+    material: "fixed"
+  },
+  {
+    type: "nappy",
+    startTime: 81,
+    endTime: 86.248,
+    material: "polyrhythms"
+  },
+  {
+    type: "empty",
+    startTime: 86.248,
+    endTime: 126,
+    material: "fixed"
+  },
+  {
+    type: "feed",
+    startTime: 126,
+    endTime: 143.248,
+    material: "free"
+  },
+  {
+    type: "empty",
+    startTime: 143.248,
+    endTime: 178.496,
+    material: "fixed"
+  },
+  {
+    type: "sleep",
+    startTime: 178.496,
+    endTime: 261,
+    material: "fixed"
+  },
+  {
+    type: "nappy",
+    startTime: 261,
+    endTime: 265.496,
+    material: "polyrhythms"
+  },
+  {
+    type: "feed",
+    startTime: 265.496,
+    endTime: 296.248,
+    material: "free"
+  },
+  {
+    type: "sleep",
+    startTime: 296.248,
+    endTime: 375,
+    material: "fixed"
+  },
+  {
+    type: "empty",
+    startTime: 375,
+    endTime: 397.496,
+    material: "fixed"
+  },
+  {
+    type: "feed",
+    startTime: 397.496,
+    endTime: 418.496,
+    material: "free"
+  },
+  {
+    type: "empty",
+    startTime: 418.496,
+    endTime: 454.496,
+    material: "fixed"
+  },
+  {
+    type: "feed",
+    startTime: 454.496,
+    endTime: 468,
+    material: "free"
+  },
+  {
+    type: "nappy",
+    startTime: 468,
+    endTime: 473.248,
+    material: "polyrhythms"
+  },
+  {
+    type: "sleep",
+    startTime: 473.248,
+    endTime: 500.248,
+    material: "fixed"
+  },
+  {
+    type: "empty",
+    startTime: 500.248,
+    endTime: 550.496,
+    material: "fixed"
+  },
+  {
+    type: "nappy",
+    startTime: 550.496,
+    endTime: 554.248,
+    material: "polyrhythms"
+  },
+  {
+    type: "sleep",
+    startTime: 554.248,
+    endTime: 669,
+    material: "fixed"
+  },
+]
+let headEvent;
+let lastEvent;
+let currentEvent;
+let noNotesEvents;
+let noiseIsActive;
+
+function setupEvents() {
+    headEvent = 0;
+    currentEvent = events[headEvent];
+    lastEvent = currentEvent;
+
+    noNotesEvents = [];
+    for (let i = 0; i < events.length; i++) {
+        let event = events[i];
+        if (event.material == "free" || event.material == "polyrhythms") {
+            noNotesEvents.push(event);
+        }
+    }
+}
+
+function updateCurrentEvent(currentTime) {
+    if (currentTime > currentEvent.endTime) {
+        headEvent++;
+
+        if (headEvent <= events.length - 1) {
+
+            // Remove event from noNotesEvents if the event is done
+            if (lastEvent.material == "free" || lastEvent.material == "polyrhythms") {
+                let index = noNotesEvents.indexOf(lastEvent);
+                noNotesEvents.splice(index, 1);
+            }
+
+            lastEvent = currentEvent;
+            currentEvent = events[headEvent];
+        }
+        else {
+            console.log("Piece ended");
+        }
+    }
+}
+
+function timeIsInNoNoteEvent(currentTime) {
+    for (let i = 0; i < noNotesEvents.length; i++) {
+        if (currentTime > noNotesEvents[i].startTime && currentTime <= noNotesEvents[i].endTime) {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+function eventsAreTheSame(event1, event2) {
+    return event1.type == event2.type && event1.startTime == event2.startTime && event1.endTime == event2.endTime;
+}
+
+function processNewEvent(newEvent) {
+    if (newEvent.material == "polyrhythms") {
+      noiseIsActive = true;
+    }
+    else {
+      noiseIsActive = false;
+    }
+}
