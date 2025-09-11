@@ -132,8 +132,10 @@ let lastEvent;
 let currentEvent;
 let noNotesEvents;
 let noiseIsActive;
+let scoreHasEnded;
 
 function setupEvents() {
+    scoreHasEnded = false;
     headEvent = 0;
     currentEvent = events[headEvent];
     lastEvent = currentEvent;
@@ -164,7 +166,7 @@ function updateCurrentEvent(currentTime) {
             currentEvent = events[headEvent];
         }
         else {
-            console.log("Piece ended");
+            scoreHasEnded = true;
         }
     }
 }
@@ -196,7 +198,7 @@ function drawEventChanges(currentTime) {
   for (let i = 0; i < noNotesEvents.length; i++) {
     let event  = noNotesEvents[i];
     let timeToPlay = event.startTime - currentTime;
-    console.log(timeToPlay);
+
     if (timeToPlay > LOOK_AHEAD) break;
 
     // X position of the top left corner of the note

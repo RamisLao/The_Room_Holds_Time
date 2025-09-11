@@ -1,6 +1,7 @@
 // Notes
 let CIRCLE_SIZE = 30;
 let TAIL_HEIGHT = 20;
+let EXTRA_DURATION = 5;
 
 // Flute
 let notesFlute;
@@ -62,7 +63,7 @@ function setupNotes() {
 function updateHeadPointer(head, notes, t) {
   while (
     head < notes.length &&
-    notes[head].time + notes[head].duration < t - 1e-6
+    notes[head].time + notes[head].duration + EXTRA_DURATION < t - 1e-6
   ) {
     head++;
   }

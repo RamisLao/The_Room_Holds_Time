@@ -10,8 +10,8 @@ let pulseColor;
 
 function setupMetronome() {
   beatInterval = (60 / BPM); // seconds per beat
-  baseColor = color(150, 150, 200); // desaturated bluish
-  pulseColor = color(220, 220, 255); // brighter version
+  baseColor = color(163, 91, 91); // desaturated bluish
+  pulseColor = color(255, 0, 0); // brighter version
 }
 
 function drawMetronome(t) {

@@ -4,6 +4,7 @@ function preload() {
   loadClarinet();
   loadDb();
   loadFullPieace();
+  loadFonts();
 }
 
 function setup() {
@@ -14,9 +15,14 @@ function setup() {
   setupNotes();
   setupEvents();
   setupMetronome();
+  setupCapturer();
 }
 
 function draw() {
+  if (scoreHasEnded) {
+    stopCapturing();
+  }
+
   if (noiseIsActive) {
     background(255);
   }
@@ -25,12 +31,12 @@ function draw() {
   }
   
   if (!isAudioStarted) {
-    fill(255);
-    text("Haz clic en cualquier lugar para comenzar la música", width/2, height/2);
+    drawIntroText();
     return;
   }
   
   let t = audioFullPiece.currentTime(); // in seconds
+
   drawEventChanges(t);
   drawTimerDisplay(t);
   drawMetronome(t);
@@ -64,7 +70,17 @@ function mousePressed() {
     playAudios();
   }
 
-  if (!timerRunning) {
+  if (!isTimerRunning) {
     startTimer();
   }
+
+  if (!isCapturing) {
+    startCapturing();
+  }
+}
+
+function drawIntroText() {
+  fill(255);
+  setMainFont();
+  text("Haz clic en cualquier lugar para comenzar la música", width/2, height/2);
 }
