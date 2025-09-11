@@ -11,12 +11,18 @@ function setup() {
   textAlign(CENTER, CENTER);
   textSize(32);
 
+  setupNotes();
   setupEvents();
   setupMetronome();
 }
 
 function draw() {
-  background(0);
+  if (noiseIsActive) {
+    background(255);
+  }
+  else {
+    background(0);
+  }
   
   if (!isAudioStarted) {
     fill(255);
@@ -25,6 +31,7 @@ function draw() {
   }
   
   let t = audioFullPiece.currentTime(); // in seconds
+  drawEventChanges(t);
   drawTimerDisplay(t);
   drawMetronome(t);
   drawActivationPoint();
@@ -43,9 +50,9 @@ function draw() {
   updateAnimationProgress(activeNotesClarinet);
   updateAnimationProgress(activeNotesDb);
 
-  drawNotes(headFlute, notesFlute, t, activeNotesFlute, height / 2 - 150, "flute");
-  drawNotes(headClarinet, notesClarinet, t, activeNotesClarinet, height / 2, "clarinet");
-  drawNotes(headDb, notesDb, t, activeNotesDb, height / 2 + 150, "db");
+  drawNotes(headFlute, notesFlute, t, activeNotesFlute, "flute");
+  drawNotes(headClarinet, notesClarinet, t, activeNotesClarinet, "clarinet");
+  drawNotes(headDb, notesDb, t, activeNotesDb, "db");
 
   if (noiseIsActive) {
     drawNoise();
@@ -58,6 +65,6 @@ function mousePressed() {
   }
 
   if (!timerRunning) {
-    setupTimer();
+    startTimer();
   }
 }

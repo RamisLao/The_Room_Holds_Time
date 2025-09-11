@@ -142,7 +142,8 @@ function setupEvents() {
     for (let i = 0; i < events.length; i++) {
         let event = events[i];
         if (event.material == "free" || event.material == "polyrhythms") {
-            noNotesEvents.push(event);
+          event.duration = event.endTime - event.startTime;
+          noNotesEvents.push(event);
         }
     }
 }
@@ -189,4 +190,22 @@ function processNewEvent(newEvent) {
     else {
       noiseIsActive = false;
     }
+}
+
+function drawEventChanges(currentTime) {
+  for (let i = 0; i < noNotesEvents.length; i++) {
+    let event  = noNotesEvents[i];
+    let timeToPlay = event.startTime - currentTime;
+    console.log(timeToPlay);
+    if (timeToPlay > LOOK_AHEAD) break;
+
+    // X position of the top left corner of the note
+    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT);
+
+    // width of note, proportional to the visible duration
+    let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT);
+
+    fill(255, 255, 255)
+    rect(x, 0, w, height);
+  }
 }

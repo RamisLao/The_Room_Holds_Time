@@ -1,6 +1,6 @@
 let timerRunning = false;
 
-function setupTimer() {
+function startTimer() {
     timerRunning = true;
 }
 

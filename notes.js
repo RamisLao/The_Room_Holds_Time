@@ -6,6 +6,7 @@ let TAIL_HEIGHT = 20;
 let notesFlute;
 let headFlute = 0;
 let activeNotesFlute = [];
+let yPositionFlute;
 let BASE_CIRCLE_COLOR_FLUTE = [189, 60, 60];
 let BASE_TAIL_COLOR_FLUTE = [189, 60, 60, 200];
 let ACTIVE_CIRCLE_COLOR_FLUTE = [255, 0, 0];
@@ -15,6 +16,7 @@ let ACTIVE_TAIL_COLOR_FLUTE = [255, 0, 0, 200];
 let notesClarinet;
 let headClarinet = 0;
 let activeNotesClarinet = [];
+let yPositionClarinet;
 let BASE_CIRCLE_COLOR_CLARINET = [191, 191, 65];
 let BASE_TAIL_COLOR_CLARINET = [191, 191, 65, 200];
 let ACTIVE_CIRCLE_COLOR_CLARINET = [255, 255, 0];
@@ -24,6 +26,7 @@ let ACTIVE_TAIL_COLOR_CLARINET = [255, 255, 0, 200];
 let notesDb;
 let headDb = 0;
 let activeNotesDb = [];
+let yPositionDb;
 let BASE_CIRCLE_COLOR_DB = [63, 63, 186];
 let BASE_TAIL_COLOR_DB = [63, 63, 186, 200];
 let ACTIVE_CIRCLE_COLOR_DB = [0, 0, 255];
@@ -50,6 +53,12 @@ function loadDb() {
   });
 }
 
+function setupNotes() {
+  yPositionFlute = height / 2 - 150;
+  yPositionClarinet = height / 2;
+  yPositionDb = height / 2 + 150;
+}
+
 function updateHeadPointer(head, notes, t) {
   while (
     head < notes.length &&
@@ -69,10 +78,10 @@ function updateAnimationProgress(activeNotes) {
   }
 }
 
-function drawNotes(head, notes, t, activeNotes, yPosition, noteType) {
+function drawNotes(head, notes, currentTime, activeNotes, noteType) {
   for (let i = head; i < notes.length; i++) {
     let n = notes[i];
-    let timeToPlay = n.time - t;
+    let timeToPlay = n.time - currentTime;
 
     if (timeToPlay > LOOK_AHEAD) break;
     if (timeIsInNoNoteEvent(n.time)) continue; // TODO Do not play notes that are in no notes events
@@ -91,24 +100,24 @@ function drawNotes(head, notes, t, activeNotes, yPosition, noteType) {
 
     if (activeNote) {
       if (noteType == "flute") {
-        drawAnimatedNote(x, w, activeNote, yPosition, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE, ACTIVE_CIRCLE_COLOR_FLUTE, ACTIVE_TAIL_COLOR_FLUTE); 
+        drawAnimatedNote(x, w, activeNote, yPositionFlute, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE, ACTIVE_CIRCLE_COLOR_FLUTE, ACTIVE_TAIL_COLOR_FLUTE); 
       }
       else if (noteType == "clarinet") {
-        drawAnimatedNote(x, w, activeNote, yPosition, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET, ACTIVE_CIRCLE_COLOR_CLARINET, ACTIVE_TAIL_COLOR_CLARINET); 
+        drawAnimatedNote(x, w, activeNote, yPositionClarinet, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET, ACTIVE_CIRCLE_COLOR_CLARINET, ACTIVE_TAIL_COLOR_CLARINET); 
       }
       else {
-        drawAnimatedNote(x, w, activeNote, yPosition, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB, ACTIVE_CIRCLE_COLOR_DB, ACTIVE_TAIL_COLOR_DB); 
+        drawAnimatedNote(x, w, activeNote, yPositionDb, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB, ACTIVE_CIRCLE_COLOR_DB, ACTIVE_TAIL_COLOR_DB); 
       }
     }
     else {
       if (noteType == "flute") {
-        drawRegularNote(x, w, yPosition, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE);
+        drawRegularNote(x, w, yPositionFlute, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE);
       }
       else if (noteType == "clarinet") {
-        drawRegularNote(x, w, yPosition, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET);
+        drawRegularNote(x, w, yPositionClarinet, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET);
       }
       else {
-        drawRegularNote(x, w, yPosition, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB);
+        drawRegularNote(x, w, yPositionDb, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB);
       }
     }
   }

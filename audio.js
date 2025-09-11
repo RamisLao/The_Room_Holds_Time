@@ -12,7 +12,7 @@ function playAudios() {
   // Iniciar audio solo cuando el usuario hace clic
     userStartAudio().then(function() {
       audioFullPiece.play();
-      audioFullPiece.jump(75);
+      audioFullPiece.jump(70);
       isAudioStarted = true;
     }).catch(function(error) {
       console.error("Error al iniciar audio:", error);
