@@ -1,0 +1,8 @@
+let BLUE_DIANNE = [35, 60, 75];
+let ORANGE_CRUSTA = [255, 125, 45];
+let YELLOW_BRIGHT_SUN = [255, 200, 70];
+let LIGHT_GREEN = [160, 195, 130];
+let MEDIUM_GREEN = [95, 155, 140];
+let WHITE = [255, 255, 255];
+let LIGHT_GRAY = [196, 196, 196];
+let DARK_GRAY = [59, 59, 59];

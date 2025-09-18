@@ -1,12 +1,21 @@
 let isTimerRunning = false;
+let timerBgColor;
+let timerFontColor;
+
+function setupTimer() {
+    timerBgColor = DARK_GRAY;
+    timerFontColor = WHITE;
+}
 
 function startTimer() {
     isTimerRunning = true;
 }
 
 function drawTimerDisplay(currentTime) {
+    strokeWeight(1);
     push();
-    fill(50);
+    fill(timerBgColor);
+    rectMode(CORNER);
     rect(800, 50, width - 1600, 100, 10);
     
     // Calculate elapsed time
@@ -19,8 +28,7 @@ function drawTimerDisplay(currentTime) {
     
     // Display timer
     textSize(60);
-    fill(255);
-    noStroke();
+    fill(timerFontColor);
     setMainFont();
     text(timeString, width / 2, 85);
     pop();

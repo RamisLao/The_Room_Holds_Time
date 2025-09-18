@@ -1,6 +1,7 @@
 // Notes
-let CIRCLE_SIZE = 30;
-let TAIL_HEIGHT = 20;
+let CIRCLE_SIZE = 50;
+let PROPORTION_ON_MAX_SIZE = 1.5;
+let TAIL_HEIGHT = 40;
 let EXTRA_DURATION = 5;
 
 // Flute
@@ -8,30 +9,33 @@ let notesFlute;
 let headFlute = 0;
 let activeNotesFlute = [];
 let yPositionFlute;
-let BASE_CIRCLE_COLOR_FLUTE = [189, 60, 60];
-let BASE_TAIL_COLOR_FLUTE = [189, 60, 60, 200];
-let ACTIVE_CIRCLE_COLOR_FLUTE = [255, 0, 0];
-let ACTIVE_TAIL_COLOR_FLUTE = [255, 0, 0, 200];
+let Y_POS_FLUTE_OFFSET = -250;
+let baseCircleColorFlute;
+let baseTailColorFlute;
+let activeCircleColorFlute;
+let activeTailColorFlute;
 
 // Clarinet
 let notesClarinet;
 let headClarinet = 0;
 let activeNotesClarinet = [];
 let yPositionClarinet;
-let BASE_CIRCLE_COLOR_CLARINET = [191, 191, 65];
-let BASE_TAIL_COLOR_CLARINET = [191, 191, 65, 200];
-let ACTIVE_CIRCLE_COLOR_CLARINET = [255, 255, 0];
-let ACTIVE_TAIL_COLOR_CLARINET = [255, 255, 0, 200];
+let Y_POS_CLARINET_OFFSET = 0;
+let baseCircleColorClarinet;
+let baseTailColorClarinet;
+let activeCircleColorClarinet;
+let activeTailColorClarinet;
 
 // Db
 let notesDb;
 let headDb = 0;
 let activeNotesDb = [];
 let yPositionDb;
-let BASE_CIRCLE_COLOR_DB = [63, 63, 186];
-let BASE_TAIL_COLOR_DB = [63, 63, 186, 200];
-let ACTIVE_CIRCLE_COLOR_DB = [0, 0, 255];
-let ACTIVE_TAIL_COLOR_DB = [0, 0, 255, 200];
+let Y_POS_DB_OFFSET = 250;
+let baseCircleColorDb;
+let baseTailColorDb;
+let activeCircleColorDb;
+let activeTailColorDb;
 
 function loadFlute() {
   loadJSON("./json/flute.json", data => {
@@ -55,9 +59,22 @@ function loadDb() {
 }
 
 function setupNotes() {
-  yPositionFlute = height / 2 - 150;
-  yPositionClarinet = height / 2;
-  yPositionDb = height / 2 + 150;
+  baseCircleColorFlute = YELLOW_BRIGHT_SUN;
+  baseTailColorFlute = YELLOW_BRIGHT_SUN;
+  activeCircleColorFlute = ORANGE_CRUSTA;
+  activeTailColorFlute = ORANGE_CRUSTA;
+  baseCircleColorClarinet = YELLOW_BRIGHT_SUN;
+  baseTailColorClarinet = YELLOW_BRIGHT_SUN;
+  activeCircleColorClarinet = ORANGE_CRUSTA;
+  activeTailColorClarinet = ORANGE_CRUSTA;
+  baseCircleColorDb = YELLOW_BRIGHT_SUN;
+  baseTailColorDb = YELLOW_BRIGHT_SUN;
+  activeCircleColorDb = ORANGE_CRUSTA;
+  activeTailColorDb = ORANGE_CRUSTA;
+
+  yPositionFlute = height / 2 + Y_POS_FLUTE_OFFSET;
+  yPositionClarinet = height / 2 + Y_POS_CLARINET_OFFSET;
+  yPositionDb = height / 2 + Y_POS_DB_OFFSET;
 }
 
 function updateHeadPointer(head, notes, t) {
@@ -88,10 +105,10 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
     if (timeIsInNoNoteEvent(n.time)) continue; // TODO Do not play notes that are in no notes events
 
     // X position of the top left corner of the note
-    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT);
+    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS + ACTIVATION_LINE_WIDTH / 2 + CIRCLE_SIZE / 2);
 
     // width of note, proportional to the visible duration
-    let w = map(n.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT);
+    let w = map(n.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS - ACTIVATION_LINE_WIDTH / 2 - CIRCLE_SIZE / 2);
 
     // Check if note is crossing the activation point
     maybeAddNoteToActiveNotes(i, x, activeNotes);
@@ -101,31 +118,31 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
 
     if (activeNote) {
       if (noteType == "flute") {
-        drawAnimatedNote(x, w, activeNote, yPositionFlute, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE, ACTIVE_CIRCLE_COLOR_FLUTE, ACTIVE_TAIL_COLOR_FLUTE); 
+        drawAnimatedNote(x, w, activeNote, yPositionFlute, baseCircleColorFlute, baseTailColorFlute, activeCircleColorFlute, activeTailColorFlute); 
       }
       else if (noteType == "clarinet") {
-        drawAnimatedNote(x, w, activeNote, yPositionClarinet, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET, ACTIVE_CIRCLE_COLOR_CLARINET, ACTIVE_TAIL_COLOR_CLARINET); 
+        drawAnimatedNote(x, w, activeNote, yPositionClarinet, baseCircleColorClarinet, baseTailColorClarinet, activeCircleColorClarinet, activeTailColorClarinet); 
       }
       else {
-        drawAnimatedNote(x, w, activeNote, yPositionDb, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB, ACTIVE_CIRCLE_COLOR_DB, ACTIVE_TAIL_COLOR_DB); 
+        drawAnimatedNote(x, w, activeNote, yPositionDb, baseCircleColorDb, baseTailColorDb, activeCircleColorDb, activeTailColorDb); 
       }
     }
     else {
       if (noteType == "flute") {
-        drawRegularNote(x, w, yPositionFlute, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE);
+        drawRegularNote(x, w, yPositionFlute, baseCircleColorFlute, baseTailColorFlute);
       }
       else if (noteType == "clarinet") {
-        drawRegularNote(x, w, yPositionClarinet, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET);
+        drawRegularNote(x, w, yPositionClarinet, baseCircleColorClarinet, baseTailColorClarinet);
       }
       else {
-        drawRegularNote(x, w, yPositionDb, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB);
+        drawRegularNote(x, w, yPositionDb, baseCircleColorDb, baseTailColorDb);
       }
     }
   }
 }
 
 function maybeAddNoteToActiveNotes(i, x, activeNotes) {
-  let isCrossing = x <= ACTIVATION_POINT && (x + CIRCLE_SIZE/2) >= ACTIVATION_POINT;
+  let isCrossing = x <= ACTIVATION_POINT_POS && (x + CIRCLE_SIZE/2) >= ACTIVATION_POINT_POS;
     
     // If crossing and not already in activeNotes, add it
     if (isCrossing && !activeNotes.find(an => an.id === i)) {
@@ -139,7 +156,7 @@ function maybeAddNoteToActiveNotes(i, x, activeNotes) {
 function drawRegularNote(x, w, yPosition, circleColor, tailColor) {
   let animationScale = 1;
 
-  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor);
+  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, false);
 }
 
 function drawAnimatedNote(
@@ -153,11 +170,9 @@ function drawAnimatedNote(
 
   // --- Scale animation (grow then shrink) ---
   if (progress < 0.5) {
-    // First half: 1 → 1.5
-    animationScale = lerp(1, 1.5, progress * 2);
+    animationScale = lerp(1, PROPORTION_ON_MAX_SIZE, progress * 2);
   } else {
-    // Second half: 1.5 → 1
-    animationScale = lerp(1.5, 1, (progress - 0.5) * 2);
+    animationScale = lerp(PROPORTION_ON_MAX_SIZE, 1, (progress - 0.5) * 2);
   }
 
   if (progress < 0.5) {
@@ -171,7 +186,7 @@ function drawAnimatedNote(
     tailColor   = activeTailColor;
   }
 
-  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor);
+  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, true);
 }
 
 // --- Color interpolation ---
@@ -180,27 +195,56 @@ function lerpColorArray(c1, c2, amt) {
   return c1.map((v, i) => lerp(v, c2[i], amt));
 }
 
-function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor) {  
-  // Draw the tail as a triangle that extends from the circle
+function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggle = false) {  
   fill(tailColor[0], tailColor[1], tailColor[2], tailColor[3]);
   noStroke();
   
-  // Create a tapered tail using a custom shape
-  beginShape();
-  vertex(x + CIRCLE_SIZE/2, y - TAIL_HEIGHT/2);
-  vertex(x + CIRCLE_SIZE/2 + width, y);
-  vertex(x + CIRCLE_SIZE/2, y + TAIL_HEIGHT/2);
-  endShape(CLOSE);
-  
-  // Draw the attack circle with scaling effect
+  if (wriggle) {
+    let segments = 12; // smoothness
+    let tailLength = width;
+    let tailAmplitude = 5 * scale; // vibration amplitude
+    let tailFreq = 0.25; // speed of vibration
+
+    beginShape();
+    // --- Top edge ---
+    for (let i = 0; i <= segments; i++) {
+      let t = i / segments;
+      let px = x + CIRCLE_SIZE/2 + tailLength * t;
+      let offset = sin(frameCount * tailFreq + t * PI * 2) * tailAmplitude * (1 - t);
+      
+      // taper height → from full TAIL_HEIGHT near circle to 0 at the tip
+      let halfHeight = (TAIL_HEIGHT/2) * (1 - t);
+      let py = y - halfHeight + offset;
+      vertex(px, py);
+    }
+
+    // --- Bottom edge (reverse order) ---
+    for (let i = segments; i >= 0; i--) {
+      let t = i / segments;
+      let px = x + CIRCLE_SIZE/2 + tailLength * t;
+      let offset = sin(frameCount * tailFreq + t * PI * 2 + PI) * tailAmplitude * (1 - t);
+      
+      let halfHeight = (TAIL_HEIGHT/2) * (1 - t);
+      let py = y + halfHeight + offset;
+      vertex(px, py);
+    }
+    endShape(CLOSE);
+  } else {
+    // Static triangle tail
+    beginShape();
+    vertex(x + CIRCLE_SIZE/2, y - TAIL_HEIGHT/2);
+    vertex(x + CIRCLE_SIZE/2 + width, y);
+    vertex(x + CIRCLE_SIZE/2, y + TAIL_HEIGHT/2);
+    endShape(CLOSE);
+  }
+
+  // --- Circle (same as before) ---
   fill(circleColor[0], circleColor[1], circleColor[2]);
-  noStroke();
-  
-  // Apply scaling by adjusting the circle size
   let scaledSize = CIRCLE_SIZE * scale;
   ellipse(x, y, scaledSize, scaledSize);
-  
-  // Add a highlight to the circle for more visual interest
-  fill(255, 255, 255, 100);
-  ellipse(x - scaledSize/6, y - scaledSize/6, scaledSize/3, scaledSize/3);
+
+  stroke(WHITE);
+  // highlight
+  //fill(255, 255, 255, 100);
+  //ellipse(x - scaledSize/6, y - scaledSize/6, scaledSize/3, scaledSize/3);
 }

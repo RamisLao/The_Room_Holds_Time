@@ -1,7 +1,7 @@
 // Events
 let events = [
   {
-    type: "empty",
+    type: "sleep",
     startTime: 0,
     endTime: 6,
     material: "fixed"
@@ -127,11 +127,12 @@ let events = [
     material: "fixed"
   },
 ]
+let eventsFull;
+let eventColors;
 let headEvent;
 let lastEvent;
 let currentEvent;
 let noNotesEvents;
-let noiseIsActive;
 let scoreHasEnded;
 
 function setupEvents() {
@@ -139,14 +140,24 @@ function setupEvents() {
     headEvent = 0;
     currentEvent = events[headEvent];
     lastEvent = currentEvent;
+    eventColors = {
+      "sleep": BLUE_DIANNE,
+      "empty": BLUE_DIANNE,
+      "wake": BLUE_DIANNE,
+      "feed": WHITE,
+      "nappy": WHITE,
+    };
 
     noNotesEvents = [];
+    eventsFull = [];
     for (let i = 0; i < events.length; i++) {
         let event = events[i];
+        event.duration = event.endTime - event.startTime;
         if (event.material == "free" || event.material == "polyrhythms") {
-          event.duration = event.endTime - event.startTime;
           noNotesEvents.push(event);
         }
+        
+        eventsFull.push(event);
     }
 }
 
@@ -186,28 +197,54 @@ function eventsAreTheSame(event1, event2) {
 }
 
 function processNewEvent(newEvent) {
-    if (newEvent.material == "polyrhythms") {
-      noiseIsActive = true;
-    }
-    else {
-      noiseIsActive = false;
-    }
+  if (newEvent.type == "sleep") {
+
+    noiseIsActive = false;
+    wakeUpIsActive = false;
+  }
+  else if (newEvent.type == "wake") {
+    setupWakeUp(newEvent.startTime);
+    
+    noiseIsActive = false;
+    wakeUpIsActive = true;
+  }
+  else if (newEvent.type == "feed") {
+
+    noiseIsActive = false;
+    wakeUpIsActive = false;
+  }
+  else if (newEvent.type == "nappy") {
+
+    noiseIsActive = true;
+    wakeUpIsActive = false;
+  }
+  else if (newEvent.type == "empty") {
+
+    noiseIsActive = false;
+    wakeUpIsActive = false;
+  }
 }
 
 function drawEventChanges(currentTime) {
-  for (let i = 0; i < noNotesEvents.length; i++) {
-    let event  = noNotesEvents[i];
+  return;
+
+  for (let i = 0; i < eventsFull.length; i++) {
+    let event  = eventsFull[i];
     let timeToPlay = event.startTime - currentTime;
 
     if (timeToPlay > LOOK_AHEAD) break;
 
     // X position of the top left corner of the note
-    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT);
+    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS);
 
     // width of note, proportional to the visible duration
-    let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT);
+    let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS);
 
-    fill(255, 255, 255)
-    rect(x, 0, w, height);
+    fill(255, 255, 255);
+    rect(x, 0, width * 2, height);
   }
+}
+
+function drawBackground() {
+  background(eventColors[currentEvent.type]);
 }

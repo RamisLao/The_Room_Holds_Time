@@ -15,33 +15,19 @@ function setup() {
   setupNotes();
   setupEvents();
   setupMetronome();
+  setupTimer();
+  setupActivationPoint();
   setupCapturer();
+  setupEffects();
 }
 
 function draw() {
   if (scoreHasEnded) {
     stopCapturing();
   }
-
-  if (noiseIsActive) {
-    background(255);
-  }
-  else {
-    background(0);
-  }
-  
-  if (!isAudioStarted) {
-    drawIntroText();
-    return;
-  }
   
   let t = audioFullPiece.currentTime(); // in seconds
-
-  drawEventChanges(t);
-  drawTimerDisplay(t);
-  drawMetronome(t);
-  drawActivationPoint();
-
+  
   updateCurrentEvent(t);
   if (!eventsAreTheSame(lastEvent, currentEvent)) {
     lastEvent = currentEvent;
@@ -51,18 +37,31 @@ function draw() {
   headFlute = updateHeadPointer(headFlute, notesFlute, t);
   headClarinet = updateHeadPointer(headClarinet, notesClarinet, t);
   headDb = updateHeadPointer(headDb, notesDb, t);
-
+  
   updateAnimationProgress(activeNotesFlute);
   updateAnimationProgress(activeNotesClarinet);
   updateAnimationProgress(activeNotesDb);
 
+  drawBackground();
+  
+  if (!isAudioStarted) {
+    drawIntroText();
+    return;
+  }
+
+  drawActivationPoint(); 
+  maybeDrawPreEffect(t);
+  
+  drawEventChanges(t);
+  drawTimerDisplay(t);
+
   drawNotes(headFlute, notesFlute, t, activeNotesFlute, "flute");
   drawNotes(headClarinet, notesClarinet, t, activeNotesClarinet, "clarinet");
   drawNotes(headDb, notesDb, t, activeNotesDb, "db");
+  
+  drawMetronome(t);
 
-  if (noiseIsActive) {
-    drawNoise();
-  }
+  maybeDrawPostEffect(t);
 }
 
 function mousePressed() {
