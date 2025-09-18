@@ -13,7 +13,7 @@ function startTimer() {
 }
 
 function drawTimerDisplay(currentTime) {
-    strokeWeight(1);
+    noStroke();
     push();
     fill(TIMER_BG_COLOR);
     rectMode(CORNER);

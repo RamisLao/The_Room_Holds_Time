@@ -1,20 +1,54 @@
 let NOISE_RESOLUTION = 12;
+let SMOOTH_NOISE_SCALE = 0.02;
+let SMOOTH_NOISE_SPEED = 0.01;
+let SMOOTH_NOISE_ALPHA = 80;
+
 let WAKING_UP_DURATION = 10;
 let EYE_COLOR;
 
+let NUM_STARS = 150;
+let BASE_STAR_SIZE_MIN = 0.01;
+let BASE_STAR_SIZE_MAX = 0.05;
+
+let stars;
 let staticNoiseIsActive;
 let smoothNoiseIsActive;
+let starsIsActive;
 let wakeUpIsActive;
 let wakingUpStartingTime;
 let zOff = 0;
 
 function setupEffects() {
   EYE_COLOR = WHITE;
+  stars = [];
+
+  //Loop through however many stars you want
+	for (i = 0; i < NUM_STARS; i++){
+		
+		// Create a new 'star' object, to store an X and Y value.
+		// Assign each X and Y value a random number within the 
+		// bounds of the sketch.
+		
+		// This is not really an object, just a short way to store
+		// 2 variables (since we need both x and y)
+		
+		let star = {
+			x:random(0,width),
+			y:random(0,height)
+		};
+		
+		// Add this 'star' to the array from before.
+		stars.push(star);		
+	}
 }
 
 function maybeDrawPreEffect(t) {
   if (wakeUpIsActive) {
     drawWakeUp(t);
+  }
+
+  if (starsIsActive) {
+    drawStars();
   }
 }
 
@@ -42,14 +76,13 @@ function drawStaticNoise() {
 
 function drawSmoothNoise() {
   noStroke();
-  let noiseScale = 0.02; // controls how smooth across space
-  let speed = 0.01;      // controls animation speed
+  let noiseScale = SMOOTH_NOISE_SCALE; // controls how smooth across space
+  let speed = SMOOTH_NOISE_SPEED;      // controls animation speed
 
   for (let x = 0; x < width; x += NOISE_RESOLUTION) {
     for (let y = 0; y < height; y += NOISE_RESOLUTION) {
-      // noise() gives 0–1, scale to 0–255
-      let val = noise(x * noiseScale, y * noiseScale, zOff) * 255;
-      fill(val, 80); // semi-transparent
+      let val = noise(x * noiseScale, y * noiseScale, zOff) * 255; 
+      fill(val, SMOOTH_NOISE_ALPHA); // semi-transparent 
       rect(x, y, NOISE_RESOLUTION, NOISE_RESOLUTION);
     }
   }
@@ -57,7 +90,6 @@ function drawSmoothNoise() {
   // move "through" noise space → animation
   zOff += speed;
 }
-
 
 function setupWakeUp(t) {
   wakingUpStartingTime = t;
@@ -85,6 +117,13 @@ function drawWakeUp(t) {
     let fadeAmt = map(progress, 0.9, 1, 0, 255);
     fill(255, fadeAmt);
     rect(0, 0, width, height);
+  }
+
+  if (progress > 0.7) {
+    let activationPointColor = activationPointColorTimeline(progress);
+    stroke(activationPointColor);
+    strokeWeight(ACTIVATION_LINE_WIDTH);
+    line(ACTIVATION_POINT_POS, BOTTOM_Y_POS, ACTIVATION_POINT_POS, height - TOP_Y_POS);
   }
 }
 
@@ -116,7 +155,40 @@ function widthTimeline(t) {
   }
 }
 
+function activationPointColorTimeline(t) {
+  if (t <= 0.7) {
+    return WHITE;
+  }
+  else {
+    return lerpColorArray(WHITE, DARK_BLUE, easeInOutQuad((t - 0.7) / 0.3));
+  }
+}
+
 // Smooth easing for natural eyelid motion
 function easeInOutQuad(t) {
   return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+}
+
+function drawStars() {
+  noStroke();
+  // Beginning of stars loops
+	// Loop through all the stars in the array
+	for (i = 0; i < NUM_STARS; i++){
+		
+		// Define local variables based on the X and Y values of *this* star.
+		// This is not strictly necessary, but it makes the code a bit
+		// easier to read. 
+		let x = stars[i].x;
+		let y = stars[i].y;
+		
+		// Define colour of star
+		fill(255);
+		
+		// Draw an ellipse with this particular star's X and Y value,
+		// Also, choose a random size fore this frame. The random size 
+		// is what gives us the glittery effect.
+		
+		ellipse(x,y,random(1,10),random(1,10));
+	}
+	//End of stars loop
 }

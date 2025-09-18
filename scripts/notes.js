@@ -3,6 +3,7 @@ let CIRCLE_SIZE = 50;
 let PROPORTION_ON_MAX_SIZE = 1.5;
 let TAIL_HEIGHT = 40;
 let EXTRA_DURATION = 5;
+let TAIL_ALPHA = 180;
 
 let Y_POS_FLUTE;
 let Y_POS_FLUTE_OFFSET = -250;
@@ -25,7 +26,6 @@ let BASE_TAIL_COLOR_DB;
 let ACTIVE_CIRCLE_COLOR_DB;
 let ACTIVE_TAIL_COLOR_DB;
 
-let NOTES_STROKE_COLOR;
 let NOTES_STROKE_WEIGHT = 3;
 
 // Flute
@@ -65,20 +65,18 @@ function loadDb() {
 }
 
 function setupNotes() {
-  BASE_CIRCLE_COLOR_FLUTE = LIGHT_YELLOW;
-  BASE_TAIL_COLOR_FLUTE = LIGHT_YELLOW;
+  BASE_CIRCLE_COLOR_FLUTE = LIGHT_YELLOW_UP;
+  BASE_TAIL_COLOR_FLUTE = LIGHT_YELLOW_UP;
   ACTIVE_CIRCLE_COLOR_FLUTE = LIGHT_ORANGE;
   ACTIVE_TAIL_COLOR_FLUTE = LIGHT_ORANGE;
   BASE_CIRCLE_COLOR_CLARINET = LIGHT_YELLOW;
   BASE_TAIL_COLOR_CLARINET = LIGHT_YELLOW;
   ACTIVE_CIRCLE_COLOR_CLARINET = LIGHT_ORANGE;
   ACTIVE_TAIL_COLOR_CLARINET = LIGHT_ORANGE;
-  BASE_CIRCLE_COLOR_DB = LIGHT_YELLOW;
-  BASE_TAIL_COLOR_DB = LIGHT_YELLOW;
+  BASE_CIRCLE_COLOR_DB = LIGHT_YELLOW_DOWN;
+  BASE_TAIL_COLOR_DB = LIGHT_YELLOW_DOWN;
   ACTIVE_CIRCLE_COLOR_DB = LIGHT_ORANGE;
   ACTIVE_TAIL_COLOR_DB = LIGHT_ORANGE;
-
-  NOTES_STROKE_COLOR = DARK_BLUE;
 
   Y_POS_FLUTE = height / 2 + Y_POS_FLUTE_OFFSET;
   Y_POS_CLARINET = height / 2 + Y_POS_CLARINET_OFFSET;
@@ -197,15 +195,9 @@ function drawAnimatedNote(
   drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, true);
 }
 
-// --- Color interpolation ---
-// For colors we can interpolate the individual RGBA components
-function lerpColorArray(c1, c2, amt) {
-  return c1.map((v, i) => lerp(v, c2[i], amt));
-}
-
 function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggle = false) {  
-  fill(tailColor[0], tailColor[1], tailColor[2], tailColor[3]);
-  stroke(NOTES_STROKE_COLOR);
+  fill(tailColor[0], tailColor[1], tailColor[2], TAIL_ALPHA);
+  specifyStrokeColorForNotes();
   strokeWeight(NOTES_STROKE_WEIGHT);
   
   if (wriggle) {
@@ -251,4 +243,22 @@ function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggl
   fill(circleColor[0], circleColor[1], circleColor[2]);
   let scaledSize = CIRCLE_SIZE * scale;
   ellipse(x, y, scaledSize, scaledSize);
+}
+
+function specifyStrokeColorForNotes() {
+  if (currentEvent.type == "sleep") {
+    stroke(DARK_GRAY);
+  }
+  else if (currentEvent.type == "wake") {
+    stroke(DARK_GRAY);
+  }
+  else if (currentEvent.type == "feed") {
+    stroke(DARK_BLUE);
+  }
+  else if (currentEvent.type == "nappy") {
+    stroke(DARK_BLUE);
+  }
+  else if (currentEvent.type == "empty") {
+    stroke(DARK_BLUE);
+  }
 }

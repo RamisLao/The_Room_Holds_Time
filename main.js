@@ -49,7 +49,8 @@ function draw() {
     return;
   }
 
-  drawActivationPoint(); 
+  drawActivationRect(); 
+  drawActivationLine();
   maybeDrawPreEffect(t);
   
   drawEventChanges(t);

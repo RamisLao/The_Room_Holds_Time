@@ -11,7 +11,6 @@ let METRONOME_BASE_COLOR;
 let METRONOME_PULSE_COLOR;
 let METRONOME_X_POS;
 let METRONOME_Y_POS;
-let METRONOME_STROKE_COLOR;
 
 let lastBeatTime = 0;
 
@@ -22,11 +21,10 @@ function setupMetronome() {
   METRONOME_PULSE_COLOR = color(LIGHT_GREEN);
   METRONOME_X_POS = 0;
   METRONOME_Y_POS = height / 2;
-  METRONOME_STROKE_COLOR = DARK_BLUE;
 }
 
 function drawMetronome(t) {
-  stroke(METRONOME_STROKE_COLOR);
+  specifyStrokeColorForMetronome();
   strokeWeight(METRONOME_STROKE_WEIGHT);
   // Fractional position within the beat
   let beatPhase = (t % BEAT_INTERVAL) / BEAT_INTERVAL;
@@ -37,4 +35,22 @@ function drawMetronome(t) {
 
   fill(col);
   ellipse(width + 300, height / 2, BASE_SIZE_DIAMETER + sizeOffset);
+}
+
+function specifyStrokeColorForMetronome() {
+  if (currentEvent.type == "sleep") {
+    stroke(DARK_GRAY);
+  }
+  else if (currentEvent.type == "wake") {
+    stroke(DARK_GRAY);
+  }
+  else if (currentEvent.type == "feed") {
+    stroke(DARK_BLUE);
+  }
+  else if (currentEvent.type == "nappy") {
+    stroke(DARK_BLUE);
+  }
+  else if (currentEvent.type == "empty") {
+    stroke(DARK_BLUE);
+  }
 }

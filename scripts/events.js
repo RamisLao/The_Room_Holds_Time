@@ -1,144 +1,168 @@
 // Events
 let EVENTS = [
   {
+    idx: 0,
     type: "sleep",
     startTime: 0,
     endTime: 6,
     material: "fixed"
   },
   {
+    idx: 1,
     type: "wake",
     startTime: 6,
     endTime: 16.496,
     material: "fixed"
   },
   {
+    idx: 2,
     type: "feed",
     startTime: 16.496,
     endTime: 51,
     material: "fixed"
   },
   {
+    idx: 3,
     type: "empty",
     startTime: 51,
     endTime: 81,
     material: "fixed"
   },
   {
+    idx: 4,
     type: "nappy",
     startTime: 81,
     endTime: 86.248,
     material: "polyrhythms"
   },
   {
+    idx: 5,
     type: "empty",
     startTime: 86.248,
     endTime: 126,
     material: "fixed"
   },
   {
+    idx: 6,
     type: "feed",
     startTime: 126,
     endTime: 143.248,
     material: "free"
   },
   {
+    idx: 7,
     type: "empty",
     startTime: 143.248,
     endTime: 178.496,
     material: "fixed"
   },
   {
+    idx: 8,
     type: "sleep",
     startTime: 178.496,
     endTime: 251,
     material: "fixed"
   },
   {
+    idx: 9,
     type: "wake",
     startTime: 251,
     endTime: 261,
     material: "fixed"
   },
   {
+    idx: 10,
     type: "nappy",
     startTime: 261,
     endTime: 265.496,
     material: "polyrhythms"
   },
   {
+    idx: 11,
     type: "feed",
     startTime: 265.496,
     endTime: 296.248,
     material: "free"
   },
   {
+    idx: 12,
     type: "sleep",
     startTime: 296.248,
     endTime: 365,
     material: "fixed"
   },
   {
+    idx: 13,
     type: "wake",
     startTime: 365,
     endTime: 375,
     material: "fixed"
   },
   {
+    idx: 14,
     type: "empty",
     startTime: 375,
     endTime: 397.496,
     material: "fixed"
   },
   {
+    idx: 15,
     type: "feed",
     startTime: 397.496,
     endTime: 418.496,
     material: "free"
   },
   {
+    idx: 16,
     type: "empty",
     startTime: 418.496,
     endTime: 454.496,
     material: "fixed"
   },
   {
+    idx: 17,
     type: "feed",
     startTime: 454.496,
     endTime: 468,
     material: "free"
   },
   {
+    idx: 18,
     type: "nappy",
     startTime: 468,
     endTime: 473.248,
     material: "polyrhythms"
   },
   {
+    idx: 19,
     type: "sleep",
     startTime: 473.248,
     endTime: 490.248,
     material: "fixed"
   },
   {
+    idx: 20,
     type: "wake",
     startTime: 490.248,
     endTime: 500.248,
     material: "fixed"
   },
   {
+    idx: 21,
     type: "empty",
     startTime: 500.248,
     endTime: 550.496,
     material: "fixed"
   },
   {
+    idx: 22,
     type: "nappy",
     startTime: 550.496,
     endTime: 554.248,
     material: "polyrhythms"
   },
   {
+    idx: 23,
     type: "sleep",
     startTime: 554.248,
     endTime: 669,
@@ -171,7 +195,6 @@ function setupEvents() {
     for (let i = 0; i < EVENTS.length; i++) {
       let event = EVENTS[i];
       event.duration = event.endTime - event.startTime;
-      event.idx = i;
       if (event.material == "free" || event.material == "polyrhythms") {
         NO_NOTES_EVENTS.push(event);
       }
@@ -180,7 +203,7 @@ function setupEvents() {
     }
     
     currentEvent = EVENTS_WITH_DURATION[headEvent];
-    lastEvent = currentEvent;
+    lastEvent = {type: -1, startTime: -1, endTime: -1};
   }
 
 function updateCurrentEvent(t) {
@@ -223,31 +246,43 @@ function processNewEvent(newEvent) {
     staticNoiseIsActive = false;
     smoothNoiseIsActive = false;
     wakeUpIsActive = false;
+    starsIsActive = true;
   }
   else if (newEvent.type == "wake") {
     setupWakeUp(newEvent.startTime);
     staticNoiseIsActive = false;
     smoothNoiseIsActive = false;
     wakeUpIsActive = true;
+    starsIsActive = true;
   }
-  else if (newEvent.type == "feed") {
+  else if (newEvent.type == "feed" && newEvent.material == "fixed") {
+    staticNoiseIsActive = false;
+    smoothNoiseIsActive = false;
+    wakeUpIsActive = false;
+    starsIsActive = false;
+  }
+  else if (newEvent.type == "feed" && newEvent.material == "free") {
     staticNoiseIsActive = false;
     smoothNoiseIsActive = true;
     wakeUpIsActive = false;
+    starsIsActive = false;
   }
   else if (newEvent.type == "nappy") {
     staticNoiseIsActive = true;
     smoothNoiseIsActive = false;
     wakeUpIsActive = false;
+    starsIsActive = false;
   }
   else if (newEvent.type == "empty") {
     staticNoiseIsActive = false;
     smoothNoiseIsActive = false;
     wakeUpIsActive = false;
+    starsIsActive = false;
   }
 }
 
 function drawEventChanges(currentTime) {
+  noStroke();
   for (let i = headEvent; i < EVENTS_WITH_DURATION.length; i++) {
     if (EVENTS_CHANGES_TO_IGNORE.includes(i) ||
         i == currentEvent.idx) continue;
@@ -261,9 +296,14 @@ function drawEventChanges(currentTime) {
     let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS);
 
     // width of note, proportional to the visible duration
-    let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS);
+    // let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS);
 
-    fill(EVENT_COLORS[event.type]);
+    if (i == 11 || i == 18) {
+      fill(LIGHT_GRAY); // Exception to make the event visible
+    }
+    else {
+      fill(EVENT_COLORS[event.type]);
+    }
     rect(x, 0, width, height);
   }
 }
