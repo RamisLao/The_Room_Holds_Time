@@ -1,14 +1,15 @@
 let NOISE_RESOLUTION = 12;
 let WAKING_UP_DURATION = 10;
+let EYE_COLOR;
 
-let eyeColor;
-let noiseIsActive;
+let staticNoiseIsActive;
+let smoothNoiseIsActive;
 let wakeUpIsActive;
-
 let wakingUpStartingTime;
+let zOff = 0;
 
 function setupEffects() {
-  eyeColor = WHITE;
+  EYE_COLOR = WHITE;
 }
 
 function maybeDrawPreEffect(t) {
@@ -18,12 +19,16 @@ function maybeDrawPreEffect(t) {
 }
 
 function maybeDrawPostEffect(t) {
-  if (noiseIsActive) {
-    drawNoise();
+  if (staticNoiseIsActive) {
+    drawStaticNoise();
+  }
+
+  if (smoothNoiseIsActive) {
+    drawSmoothNoise();
   }
 }
 
-function drawNoise() {
+function drawStaticNoise() {
   noStroke();
   for (let x = 0; x < width; x += NOISE_RESOLUTION) {
     for (let y = 0; y < height; y += NOISE_RESOLUTION) {
@@ -33,6 +38,24 @@ function drawNoise() {
     }
   }
   stroke(WHITE);
+}
+
+function drawSmoothNoise() {
+  noStroke();
+  let noiseScale = 0.02; // controls how smooth across space
+  let speed = 0.01;      // controls animation speed
+
+  for (let x = 0; x < width; x += NOISE_RESOLUTION) {
+    for (let y = 0; y < height; y += NOISE_RESOLUTION) {
+      // noise() gives 0–1, scale to 0–255
+      let val = noise(x * noiseScale, y * noiseScale, zOff) * 255;
+      fill(val, 80); // semi-transparent
+      rect(x, y, NOISE_RESOLUTION, NOISE_RESOLUTION);
+    }
+  }
+
+  // move "through" noise space → animation
+  zOff += speed;
 }
 
 

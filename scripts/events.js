@@ -1,5 +1,5 @@
 // Events
-let events = [
+let EVENTS = [
   {
     type: "sleep",
     startTime: 0,
@@ -51,6 +51,12 @@ let events = [
   {
     type: "sleep",
     startTime: 178.496,
+    endTime: 251,
+    material: "fixed"
+  },
+  {
+    type: "wake",
+    startTime: 251,
     endTime: 261,
     material: "fixed"
   },
@@ -69,6 +75,12 @@ let events = [
   {
     type: "sleep",
     startTime: 296.248,
+    endTime: 365,
+    material: "fixed"
+  },
+  {
+    type: "wake",
+    startTime: 365,
     endTime: 375,
     material: "fixed"
   },
@@ -105,6 +117,12 @@ let events = [
   {
     type: "sleep",
     startTime: 473.248,
+    endTime: 490.248,
+    material: "fixed"
+  },
+  {
+    type: "wake",
+    startTime: 490.248,
     endTime: 500.248,
     material: "fixed"
   },
@@ -127,64 +145,68 @@ let events = [
     material: "fixed"
   },
 ]
-let eventsFull;
-let eventColors;
+let EVENTS_WITH_DURATION;
+let EVENT_COLORS;
+let NO_NOTES_EVENTS;
+let EVENTS_CHANGES_TO_IGNORE = [0, 1, 2, 9, 10, 13, 14, 20, 21];
+
 let headEvent;
 let lastEvent;
 let currentEvent;
-let noNotesEvents;
 let scoreHasEnded;
 
 function setupEvents() {
     scoreHasEnded = false;
     headEvent = 0;
-    currentEvent = events[headEvent];
-    lastEvent = currentEvent;
-    eventColors = {
-      "sleep": BLUE_DIANNE,
-      "empty": BLUE_DIANNE,
-      "wake": BLUE_DIANNE,
+    EVENT_COLORS = {
+      "sleep": DARK_GRAY,
+      "wake": DARK_GRAY,
       "feed": WHITE,
       "nappy": WHITE,
+      "empty": DARK_BLUE,
     };
-
-    noNotesEvents = [];
-    eventsFull = [];
-    for (let i = 0; i < events.length; i++) {
-        let event = events[i];
-        event.duration = event.endTime - event.startTime;
-        if (event.material == "free" || event.material == "polyrhythms") {
-          noNotesEvents.push(event);
-        }
-        
-        eventsFull.push(event);
+    
+    NO_NOTES_EVENTS = [];
+    EVENTS_WITH_DURATION = [];
+    for (let i = 0; i < EVENTS.length; i++) {
+      let event = EVENTS[i];
+      event.duration = event.endTime - event.startTime;
+      event.idx = i;
+      if (event.material == "free" || event.material == "polyrhythms") {
+        NO_NOTES_EVENTS.push(event);
+      }
+      
+      EVENTS_WITH_DURATION.push(event);
     }
-}
+    
+    currentEvent = EVENTS_WITH_DURATION[headEvent];
+    lastEvent = currentEvent;
+  }
 
-function updateCurrentEvent(currentTime) {
-    if (currentTime > currentEvent.endTime) {
-        headEvent++;
+function updateCurrentEvent(t) {
+    let lastHeadEvent = headEvent;
 
-        if (headEvent <= events.length - 1) {
+    while(
+      headEvent < EVENTS_WITH_DURATION.length &&
+      EVENTS_WITH_DURATION[headEvent].startTime + EVENTS_WITH_DURATION[headEvent].duration < t - 1e-6
+    ) {
+      headEvent++;
+    }
 
-            // Remove event from noNotesEvents if the event is done
-            if (lastEvent.material == "free" || lastEvent.material == "polyrhythms") {
-                let index = noNotesEvents.indexOf(lastEvent);
-                noNotesEvents.splice(index, 1);
-            }
-
-            lastEvent = currentEvent;
-            currentEvent = events[headEvent];
-        }
-        else {
-            scoreHasEnded = true;
-        }
+    if (lastHeadEvent != headEvent) {
+      if (headEvent <= EVENTS_WITH_DURATION.length - 1) {
+        lastEvent = currentEvent;
+        currentEvent = EVENTS_WITH_DURATION[headEvent];
+      }
+      else {
+          scoreHasEnded = true;
+      }
     }
 }
 
 function timeIsInNoNoteEvent(currentTime) {
-    for (let i = 0; i < noNotesEvents.length; i++) {
-        if (currentTime > noNotesEvents[i].startTime && currentTime <= noNotesEvents[i].endTime) {
+    for (let i = 0; i < NO_NOTES_EVENTS.length; i++) {
+        if (currentTime > NO_NOTES_EVENTS[i].startTime && currentTime <= NO_NOTES_EVENTS[i].endTime) {
             return true;
         }
     }
@@ -198,38 +220,39 @@ function eventsAreTheSame(event1, event2) {
 
 function processNewEvent(newEvent) {
   if (newEvent.type == "sleep") {
-
-    noiseIsActive = false;
+    staticNoiseIsActive = false;
+    smoothNoiseIsActive = false;
     wakeUpIsActive = false;
   }
   else if (newEvent.type == "wake") {
     setupWakeUp(newEvent.startTime);
-    
-    noiseIsActive = false;
+    staticNoiseIsActive = false;
+    smoothNoiseIsActive = false;
     wakeUpIsActive = true;
   }
   else if (newEvent.type == "feed") {
-
-    noiseIsActive = false;
+    staticNoiseIsActive = false;
+    smoothNoiseIsActive = true;
     wakeUpIsActive = false;
   }
   else if (newEvent.type == "nappy") {
-
-    noiseIsActive = true;
+    staticNoiseIsActive = true;
+    smoothNoiseIsActive = false;
     wakeUpIsActive = false;
   }
   else if (newEvent.type == "empty") {
-
-    noiseIsActive = false;
+    staticNoiseIsActive = false;
+    smoothNoiseIsActive = false;
     wakeUpIsActive = false;
   }
 }
 
 function drawEventChanges(currentTime) {
-  return;
+  for (let i = headEvent; i < EVENTS_WITH_DURATION.length; i++) {
+    if (EVENTS_CHANGES_TO_IGNORE.includes(i) ||
+        i == currentEvent.idx) continue;
 
-  for (let i = 0; i < eventsFull.length; i++) {
-    let event  = eventsFull[i];
+    let event  = EVENTS_WITH_DURATION[i];
     let timeToPlay = event.startTime - currentTime;
 
     if (timeToPlay > LOOK_AHEAD) break;
@@ -240,11 +263,11 @@ function drawEventChanges(currentTime) {
     // width of note, proportional to the visible duration
     let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS);
 
-    fill(255, 255, 255);
-    rect(x, 0, width * 2, height);
+    fill(EVENT_COLORS[event.type]);
+    rect(x, 0, width, height);
   }
 }
 
 function drawBackground() {
-  background(eventColors[currentEvent.type]);
+  background(EVENT_COLORS[currentEvent.type]);
 }

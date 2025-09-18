@@ -4,38 +4,44 @@ let PROPORTION_ON_MAX_SIZE = 1.5;
 let TAIL_HEIGHT = 40;
 let EXTRA_DURATION = 5;
 
+let Y_POS_FLUTE;
+let Y_POS_FLUTE_OFFSET = -250;
+let BASE_CIRCLE_COLOR_FLUTE;
+let BASE_TAIL_COLOR_FLUTE;
+let ACTIVE_CIRCLE_COLOR_FLUTE;
+let ACTIVE_TAIL_COLOR_FLUTE;
+
+let Y_POS_CLARINET;
+let Y_POS_CLARINET_OFFSET = 0;
+let BASE_CIRCLE_COLOR_CLARINET;
+let BASE_TAIL_COLOR_CLARINET;
+let ACTIVE_CIRCLE_COLOR_CLARINET;
+let ACTIVE_TAIL_COLOR_CLARINET;
+
+let Y_POS_DB;
+let Y_POS_DB_OFFSET = 250;
+let BASE_CIRCLE_COLOR_DB;
+let BASE_TAIL_COLOR_DB;
+let ACTIVE_CIRCLE_COLOR_DB;
+let ACTIVE_TAIL_COLOR_DB;
+
+let NOTES_STROKE_COLOR;
+let NOTES_STROKE_WEIGHT = 3;
+
 // Flute
 let notesFlute;
 let headFlute = 0;
 let activeNotesFlute = [];
-let yPositionFlute;
-let Y_POS_FLUTE_OFFSET = -250;
-let baseCircleColorFlute;
-let baseTailColorFlute;
-let activeCircleColorFlute;
-let activeTailColorFlute;
 
 // Clarinet
 let notesClarinet;
 let headClarinet = 0;
 let activeNotesClarinet = [];
-let yPositionClarinet;
-let Y_POS_CLARINET_OFFSET = 0;
-let baseCircleColorClarinet;
-let baseTailColorClarinet;
-let activeCircleColorClarinet;
-let activeTailColorClarinet;
 
 // Db
 let notesDb;
 let headDb = 0;
 let activeNotesDb = [];
-let yPositionDb;
-let Y_POS_DB_OFFSET = 250;
-let baseCircleColorDb;
-let baseTailColorDb;
-let activeCircleColorDb;
-let activeTailColorDb;
 
 function loadFlute() {
   loadJSON("./json/flute.json", data => {
@@ -59,22 +65,24 @@ function loadDb() {
 }
 
 function setupNotes() {
-  baseCircleColorFlute = YELLOW_BRIGHT_SUN;
-  baseTailColorFlute = YELLOW_BRIGHT_SUN;
-  activeCircleColorFlute = ORANGE_CRUSTA;
-  activeTailColorFlute = ORANGE_CRUSTA;
-  baseCircleColorClarinet = YELLOW_BRIGHT_SUN;
-  baseTailColorClarinet = YELLOW_BRIGHT_SUN;
-  activeCircleColorClarinet = ORANGE_CRUSTA;
-  activeTailColorClarinet = ORANGE_CRUSTA;
-  baseCircleColorDb = YELLOW_BRIGHT_SUN;
-  baseTailColorDb = YELLOW_BRIGHT_SUN;
-  activeCircleColorDb = ORANGE_CRUSTA;
-  activeTailColorDb = ORANGE_CRUSTA;
+  BASE_CIRCLE_COLOR_FLUTE = LIGHT_YELLOW;
+  BASE_TAIL_COLOR_FLUTE = LIGHT_YELLOW;
+  ACTIVE_CIRCLE_COLOR_FLUTE = LIGHT_ORANGE;
+  ACTIVE_TAIL_COLOR_FLUTE = LIGHT_ORANGE;
+  BASE_CIRCLE_COLOR_CLARINET = LIGHT_YELLOW;
+  BASE_TAIL_COLOR_CLARINET = LIGHT_YELLOW;
+  ACTIVE_CIRCLE_COLOR_CLARINET = LIGHT_ORANGE;
+  ACTIVE_TAIL_COLOR_CLARINET = LIGHT_ORANGE;
+  BASE_CIRCLE_COLOR_DB = LIGHT_YELLOW;
+  BASE_TAIL_COLOR_DB = LIGHT_YELLOW;
+  ACTIVE_CIRCLE_COLOR_DB = LIGHT_ORANGE;
+  ACTIVE_TAIL_COLOR_DB = LIGHT_ORANGE;
 
-  yPositionFlute = height / 2 + Y_POS_FLUTE_OFFSET;
-  yPositionClarinet = height / 2 + Y_POS_CLARINET_OFFSET;
-  yPositionDb = height / 2 + Y_POS_DB_OFFSET;
+  NOTES_STROKE_COLOR = DARK_BLUE;
+
+  Y_POS_FLUTE = height / 2 + Y_POS_FLUTE_OFFSET;
+  Y_POS_CLARINET = height / 2 + Y_POS_CLARINET_OFFSET;
+  Y_POS_DB = height / 2 + Y_POS_DB_OFFSET;
 }
 
 function updateHeadPointer(head, notes, t) {
@@ -118,24 +126,24 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
 
     if (activeNote) {
       if (noteType == "flute") {
-        drawAnimatedNote(x, w, activeNote, yPositionFlute, baseCircleColorFlute, baseTailColorFlute, activeCircleColorFlute, activeTailColorFlute); 
+        drawAnimatedNote(x, w, activeNote, Y_POS_FLUTE, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE, ACTIVE_CIRCLE_COLOR_FLUTE, ACTIVE_TAIL_COLOR_FLUTE); 
       }
       else if (noteType == "clarinet") {
-        drawAnimatedNote(x, w, activeNote, yPositionClarinet, baseCircleColorClarinet, baseTailColorClarinet, activeCircleColorClarinet, activeTailColorClarinet); 
+        drawAnimatedNote(x, w, activeNote, Y_POS_CLARINET, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET, ACTIVE_CIRCLE_COLOR_CLARINET, ACTIVE_TAIL_COLOR_CLARINET); 
       }
       else {
-        drawAnimatedNote(x, w, activeNote, yPositionDb, baseCircleColorDb, baseTailColorDb, activeCircleColorDb, activeTailColorDb); 
+        drawAnimatedNote(x, w, activeNote, Y_POS_DB, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB, ACTIVE_CIRCLE_COLOR_DB, ACTIVE_TAIL_COLOR_DB); 
       }
     }
     else {
       if (noteType == "flute") {
-        drawRegularNote(x, w, yPositionFlute, baseCircleColorFlute, baseTailColorFlute);
+        drawRegularNote(x, w, Y_POS_FLUTE, BASE_CIRCLE_COLOR_FLUTE, BASE_TAIL_COLOR_FLUTE);
       }
       else if (noteType == "clarinet") {
-        drawRegularNote(x, w, yPositionClarinet, baseCircleColorClarinet, baseTailColorClarinet);
+        drawRegularNote(x, w, Y_POS_CLARINET, BASE_CIRCLE_COLOR_CLARINET, BASE_TAIL_COLOR_CLARINET);
       }
       else {
-        drawRegularNote(x, w, yPositionDb, baseCircleColorDb, baseTailColorDb);
+        drawRegularNote(x, w, Y_POS_DB, BASE_CIRCLE_COLOR_DB, BASE_TAIL_COLOR_DB);
       }
     }
   }
@@ -197,7 +205,8 @@ function lerpColorArray(c1, c2, amt) {
 
 function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggle = false) {  
   fill(tailColor[0], tailColor[1], tailColor[2], tailColor[3]);
-  noStroke();
+  stroke(NOTES_STROKE_COLOR);
+  strokeWeight(NOTES_STROKE_WEIGHT);
   
   if (wriggle) {
     let segments = 12; // smoothness
@@ -242,9 +251,4 @@ function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggl
   fill(circleColor[0], circleColor[1], circleColor[2]);
   let scaledSize = CIRCLE_SIZE * scale;
   ellipse(x, y, scaledSize, scaledSize);
-
-  stroke(WHITE);
-  // highlight
-  //fill(255, 255, 255, 100);
-  //ellipse(x - scaledSize/6, y - scaledSize/6, scaledSize/3, scaledSize/3);
 }

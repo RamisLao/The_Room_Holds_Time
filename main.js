@@ -26,7 +26,7 @@ function draw() {
     stopCapturing();
   }
   
-  let t = audioFullPiece.currentTime(); // in seconds
+  let t = AUDIO_FULL_PIECE.currentTime(); // in seconds
   
   updateCurrentEvent(t);
   if (!eventsAreTheSame(lastEvent, currentEvent)) {

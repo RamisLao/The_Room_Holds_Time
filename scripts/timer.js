@@ -1,10 +1,11 @@
+let TIMER_BG_COLOR;
+let TIMER_FONT_COLOR;
+
 let isTimerRunning = false;
-let timerBgColor;
-let timerFontColor;
 
 function setupTimer() {
-    timerBgColor = DARK_GRAY;
-    timerFontColor = WHITE;
+    TIMER_BG_COLOR = DARK_GRAY;
+    TIMER_FONT_COLOR = WHITE;
 }
 
 function startTimer() {
@@ -14,7 +15,7 @@ function startTimer() {
 function drawTimerDisplay(currentTime) {
     strokeWeight(1);
     push();
-    fill(timerBgColor);
+    fill(TIMER_BG_COLOR);
     rectMode(CORNER);
     rect(800, 50, width - 1600, 100, 10);
     
@@ -28,7 +29,7 @@ function drawTimerDisplay(currentTime) {
     
     // Display timer
     textSize(60);
-    fill(timerFontColor);
+    fill(TIMER_FONT_COLOR);
     setMainFont();
     text(timeString, width / 2, 85);
     pop();

@@ -1,5 +1,6 @@
 let CAPTURE_VIDEO = false;
 let CAPTURE_AUDIO = false;
+
 let recorder;
 let chunks;
 let isCapturing = false;
@@ -15,8 +16,8 @@ function setupCapturer() {
     if (CAPTURE_AUDIO) {
         // Create a MediaStreamDestination from p5.sound's AudioContext
         audioDest = getAudioContext().createMediaStreamDestination();
-        audioFullPiece.disconnect(); // disconnect from default output
-        audioFullPiece.connect(audioDest); // connect to the destination
+        AUDIO_FULL_PIECE.disconnect(); // disconnect from default output
+        AUDIO_FULL_PIECE.connect(audioDest); // connect to the destination
     
         // Merge audio into video stream
         audioDest.stream.getAudioTracks().forEach(track => {
