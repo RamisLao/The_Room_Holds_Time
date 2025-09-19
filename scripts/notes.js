@@ -108,7 +108,7 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
     let timeToPlay = n.time - currentTime;
 
     if (timeToPlay > LOOK_AHEAD) break;
-    if (timeIsInNoNoteEvent(n.time)) continue; // TODO Do not play notes that are in no notes events
+    if (shouldNotPlayNote(n.time) || timeToPlay < -5) continue;
 
     // X position of the top left corner of the note
     let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS + ACTIVATION_LINE_WIDTH / 2 + CIRCLE_SIZE / 2);

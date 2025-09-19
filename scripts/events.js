@@ -227,10 +227,16 @@ function updateCurrentEvent(t) {
     }
 }
 
-function timeIsInNoNoteEvent(currentTime) {
+function shouldNotPlayNote(playTime) {
     for (let i = 0; i < NO_NOTES_EVENTS.length; i++) {
-        if (currentTime > NO_NOTES_EVENTS[i].startTime && currentTime <= NO_NOTES_EVENTS[i].endTime) {
-            return true;
+        if (playTime > NO_NOTES_EVENTS[i].startTime && playTime <= NO_NOTES_EVENTS[i].endTime) {
+          // play first attack in 3rd and 4th nappy
+          if (NO_NOTES_EVENTS[i].idx == 18 || NO_NOTES_EVENTS[i].idx == 22) {
+            console.log("heyyy");
+            if (playTime < NO_NOTES_EVENTS[i].startTime + 0.1) return false;
+          }
+            
+          return true;
         }
     }
 
@@ -293,7 +299,7 @@ function drawEventChanges(currentTime) {
     if (timeToPlay > LOOK_AHEAD) break;
 
     // X position of the top left corner of the note
-    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS);
+    let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS + ACTIVATION_LINE_WIDTH / 2);
 
     // width of note, proportional to the visible duration
     // let w = map(event.duration, 0, LOOK_AHEAD, 0, width - ACTIVATION_POINT_POS);

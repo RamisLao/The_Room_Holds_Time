@@ -1,5 +1,189 @@
 [
   {
+    "time": 16.5,
+    "duration": 0.375
+  },
+  {
+    "time": 17.25,
+    "duration": 0.375
+  },
+  {
+    "time": 18.0,
+    "duration": 0.375
+  },
+  {
+    "time": 18.75,
+    "duration": 0.375
+  },
+  {
+    "time": 19.5,
+    "duration": 0.375
+  },
+  {
+    "time": 20.25,
+    "duration": 0.375
+  },
+  {
+    "time": 21.0,
+    "duration": 0.375
+  },
+  {
+    "time": 21.75,
+    "duration": 0.375
+  },
+  {
+    "time": 22.5,
+    "duration": 0.375
+  },
+  {
+    "time": 23.25,
+    "duration": 0.375
+  },
+  {
+    "time": 24.0,
+    "duration": 0.375
+  },
+  {
+    "time": 24.75,
+    "duration": 0.375
+  },
+  {
+    "time": 25.5,
+    "duration": 0.375
+  },
+  {
+    "time": 26.25,
+    "duration": 0.375
+  },
+  {
+    "time": 27.0,
+    "duration": 0.375
+  },
+  {
+    "time": 27.75,
+    "duration": 0.375
+  },
+  {
+    "time": 28.5,
+    "duration": 0.375
+  },
+  {
+    "time": 29.25,
+    "duration": 0.375
+  },
+  {
+    "time": 30.0,
+    "duration": 0.375
+  },
+  {
+    "time": 30.75,
+    "duration": 0.375
+  },
+  {
+    "time": 31.5,
+    "duration": 0.375
+  },
+  {
+    "time": 32.25,
+    "duration": 0.375
+  },
+  {
+    "time": 33.0,
+    "duration": 0.375
+  },
+  {
+    "time": 33.75,
+    "duration": 0.375
+  },
+  {
+    "time": 34.5,
+    "duration": 0.375
+  },
+  {
+    "time": 35.25,
+    "duration": 0.375
+  },
+  {
+    "time": 36.0,
+    "duration": 0.375
+  },
+  {
+    "time": 36.75,
+    "duration": 0.375
+  },
+  {
+    "time": 37.5,
+    "duration": 0.375
+  },
+  {
+    "time": 38.25,
+    "duration": 0.375
+  },
+  {
+    "time": 39.0,
+    "duration": 0.375
+  },
+  {
+    "time": 39.75,
+    "duration": 0.375
+  },
+  {
+    "time": 40.5,
+    "duration": 0.375
+  },
+  {
+    "time": 41.25,
+    "duration": 0.375
+  },
+  {
+    "time": 42.0,
+    "duration": 0.3125
+  },
+  {
+    "time": 42.375,
+    "duration": 0.375
+  },
+  {
+    "time": 43.125,
+    "duration": 0.375
+  },
+  {
+    "time": 43.875,
+    "duration": 0.375
+  },
+  {
+    "time": 44.625,
+    "duration": 0.375
+  },
+  {
+    "time": 45.375,
+    "duration": 0.375
+  },
+  {
+    "time": 46.125,
+    "duration": 0.375
+  },
+  {
+    "time": 46.875,
+    "duration": 0.375
+  },
+  {
+    "time": 47.625,
+    "duration": 0.375
+  },
+  {
+    "time": 48.375,
+    "duration": 0.375
+  },
+  {
+    "time": 49.125,
+    "duration": 0.375
+  },
+  {
+    "time": 49.875,
+    "duration": 0.375
+  },
+  {
     "time": 51.0,
     "duration": 0.75
   },
@@ -192,762 +376,6 @@
     "duration": 0.75
   },
   {
-    "time": 189.0,
-    "duration": 3.75
-  },
-  {
-    "time": 198.0,
-    "duration": 3.75
-  },
-  {
-    "time": 203.25,
-    "duration": 3.75
-  },
-  {
-    "time": 208.5,
-    "duration": 3.75
-  },
-  {
-    "time": 214.5,
-    "duration": 3.75
-  },
-  {
-    "time": 221.25,
-    "duration": 3.75
-  },
-  {
-    "time": 226.5,
-    "duration": 4.5
-  },
-  {
-    "time": 235.5,
-    "duration": 4.5
-  },
-  {
-    "time": 242.25,
-    "duration": 3.375
-  },
-  {
-    "time": 246.0,
-    "duration": 2.25
-  },
-  {
-    "time": 248.25,
-    "duration": 2.0625
-  },
-  {
-    "time": 251.25,
-    "duration": 2.0625
-  },
-  {
-    "time": 253.5,
-    "duration": 1.5
-  },
-  {
-    "time": 255.0,
-    "duration": 0.9375
-  },
-  {
-    "time": 255.75,
-    "duration": 1.5
-  },
-  {
-    "time": 257.25,
-    "duration": 1.5
-  },
-  {
-    "time": 258.75,
-    "duration": 2.25
-  },
-  {
-    "time": 261.0,
-    "duration": 0.125
-  },
-  {
-    "time": 261.25,
-    "duration": 0.11562500000002274
-  },
-  {
-    "time": 261.5,
-    "duration": 0.11250000000001137
-  },
-  {
-    "time": 261.75,
-    "duration": 0.1343750000000341
-  },
-  {
-    "time": 262.0,
-    "duration": 0.11406249999998863
-  },
-  {
-    "time": 262.25,
-    "duration": 0.11562500000002274
-  },
-  {
-    "time": 262.5,
-    "duration": 0.12812500000001137
-  },
-  {
-    "time": 262.75,
-    "duration": 0.1109375000000341
-  },
-  {
-    "time": 263.0,
-    "duration": 0.10781250000002274
-  },
-  {
-    "time": 263.25,
-    "duration": 0.12187499999998863
-  },
-  {
-    "time": 263.5,
-    "duration": 0.1187500000000341
-  },
-  {
-    "time": 263.75,
-    "duration": 0.10624999999998863
-  },
-  {
-    "time": 264.0,
-    "duration": 0.125
-  },
-  {
-    "time": 264.25,
-    "duration": 0.11406249999998863
-  },
-  {
-    "time": 264.5,
-    "duration": 0.10624999999998863
-  },
-  {
-    "time": 264.75,
-    "duration": 0.1109375000000341
-  },
-  {
-    "time": 265.0,
-    "duration": 0.11406249999998863
-  },
-  {
-    "time": 265.25,
-    "duration": 0.10624999999998863
-  },
-  {
-    "time": 302.25,
-    "duration": 3.0
-  },
-  {
-    "time": 306.0,
-    "duration": 3.0
-  },
-  {
-    "time": 309.75,
-    "duration": 3.0
-  },
-  {
-    "time": 313.5,
-    "duration": 3.0
-  },
-  {
-    "time": 317.25,
-    "duration": 3.0
-  },
-  {
-    "time": 321.0,
-    "duration": 3.0
-  },
-  {
-    "time": 324.75,
-    "duration": 3.0
-  },
-  {
-    "time": 328.5,
-    "duration": 3.0
-  },
-  {
-    "time": 332.25,
-    "duration": 3.0
-  },
-  {
-    "time": 336.0,
-    "duration": 3.0
-  },
-  {
-    "time": 339.75,
-    "duration": 3.0
-  },
-  {
-    "time": 343.5,
-    "duration": 3.0
-  },
-  {
-    "time": 347.25,
-    "duration": 3.0
-  },
-  {
-    "time": 351.0,
-    "duration": 3.0
-  },
-  {
-    "time": 354.75,
-    "duration": 3.0
-  },
-  {
-    "time": 358.5,
-    "duration": 3.0
-  },
-  {
-    "time": 362.25,
-    "duration": 3.0
-  },
-  {
-    "time": 366.0,
-    "duration": 3.0
-  },
-  {
-    "time": 375.0,
-    "duration": 6.0
-  },
-  {
-    "time": 381.0,
-    "duration": 4.5
-  },
-  {
-    "time": 389.25,
-    "duration": 3.75
-  },
-  {
-    "time": 393.0,
-    "duration": 2.25
-  },
-  {
-    "time": 408.75,
-    "duration": 0.5625
-  },
-  {
-    "time": 409.21875,
-    "duration": 0.546875
-  },
-  {
-    "time": 409.6875,
-    "duration": 0.5625
-  },
-  {
-    "time": 410.1875,
-    "duration": 0.375
-  },
-  {
-    "time": 410.5625,
-    "duration": 0.375
-  },
-  {
-    "time": 410.921875,
-    "duration": 0.375
-  },
-  {
-    "time": 411.25,
-    "duration": 1.25
-  },
-  {
-    "time": 414.0,
-    "duration": 0.375
-  },
-  {
-    "time": 414.3125,
-    "duration": 0.375
-  },
-  {
-    "time": 414.625,
-    "duration": 0.625
-  },
-  {
-    "time": 415.0625,
-    "duration": 0.625
-  },
-  {
-    "time": 415.625,
-    "duration": 0.625
-  },
-  {
-    "time": 416.1875,
-    "duration": 2.3125
-  },
-  {
-    "time": 426.375,
-    "duration": 2.0625
-  },
-  {
-    "time": 432.75,
-    "duration": 3.75
-  },
-  {
-    "time": 436.5,
-    "duration": 6.0
-  },
-  {
-    "time": 448.125,
-    "duration": 3.0
-  },
-  {
-    "time": 459.0,
-    "duration": 0.375
-  },
-  {
-    "time": 459.3125,
-    "duration": 0.375
-  },
-  {
-    "time": 459.625,
-    "duration": 0.625
-  },
-  {
-    "time": 460.0625,
-    "duration": 0.625
-  },
-  {
-    "time": 460.625,
-    "duration": 0.625
-  },
-  {
-    "time": 461.1875,
-    "duration": 0.75
-  },
-  {
-    "time": 461.75,
-    "duration": 1.3125
-  },
-  {
-    "time": 463.5,
-    "duration": 0.75
-  },
-  {
-    "time": 464.0625,
-    "duration": 0.75
-  },
-  {
-    "time": 464.625,
-    "duration": 0.75
-  },
-  {
-    "time": 465.1875,
-    "duration": 0.75
-  },
-  {
-    "time": 465.9375,
-    "duration": 0.75
-  },
-  {
-    "time": 466.5,
-    "duration": 0.75
-  },
-  {
-    "time": 467.0625,
-    "duration": 0.75
-  },
-  {
-    "time": 468.0,
-    "duration": 0.125
-  },
-  {
-    "time": 468.25,
-    "duration": 0.11562500000002274
-  },
-  {
-    "time": 468.5,
-    "duration": 0.11250000000001137
-  },
-  {
-    "time": 468.75,
-    "duration": 0.1343750000000341
-  },
-  {
-    "time": 469.0,
-    "duration": 0.11406250000004547
-  },
-  {
-    "time": 469.25,
-    "duration": 0.11562500000002274
-  },
-  {
-    "time": 469.5,
-    "duration": 0.12812500000001137
-  },
-  {
-    "time": 469.75,
-    "duration": 0.1109375000000341
-  },
-  {
-    "time": 470.0,
-    "duration": 0.10781250000002274
-  },
-  {
-    "time": 470.25,
-    "duration": 0.12187500000004547
-  },
-  {
-    "time": 470.5,
-    "duration": 0.1187500000000341
-  },
-  {
-    "time": 470.75,
-    "duration": 0.10625000000004547
-  },
-  {
-    "time": 471.0,
-    "duration": 0.125
-  },
-  {
-    "time": 471.25,
-    "duration": 0.11406250000004547
-  },
-  {
-    "time": 471.5,
-    "duration": 0.10625000000004547
-  },
-  {
-    "time": 471.75,
-    "duration": 0.1109375000000341
-  },
-  {
-    "time": 472.0,
-    "duration": 0.11406250000004547
-  },
-  {
-    "time": 472.25,
-    "duration": 0.10625000000004547
-  },
-  {
-    "time": 472.5,
-    "duration": 0.1171875
-  },
-  {
-    "time": 472.75,
-    "duration": 0.11250000000001137
-  },
-  {
-    "time": 473.0,
-    "duration": 0.1031250000000341
-  },
-  {
-    "time": 480.75,
-    "duration": 2.25
-  },
-  {
-    "time": 483.75,
-    "duration": 2.25
-  },
-  {
-    "time": 486.75,
-    "duration": 2.25
-  },
-  {
-    "time": 489.75,
-    "duration": 2.25
-  },
-  {
-    "time": 492.75,
-    "duration": 2.25
-  },
-  {
-    "time": 495.75,
-    "duration": 1.5
-  },
-  {
-    "time": 497.625,
-    "duration": 1.125
-  },
-  {
-    "time": 504.0,
-    "duration": 0.75
-  },
-  {
-    "time": 504.75,
-    "duration": 1.6859375000000227
-  },
-  {
-    "time": 508.1328125,
-    "duration": 0.7515625000000341
-  },
-  {
-    "time": 508.8671875,
-    "duration": 0.7578125
-  },
-  {
-    "time": 509.62187500000005,
-    "duration": 0.7531249999999545
-  },
-  {
-    "time": 510.375,
-    "duration": 2.25
-  },
-  {
-    "time": 513.75,
-    "duration": 0.75
-  },
-  {
-    "time": 514.5,
-    "duration": 1.875
-  },
-  {
-    "time": 516.375,
-    "duration": 1.5
-  },
-  {
-    "time": 518.615625,
-    "duration": 0.7593749999999773
-  },
-  {
-    "time": 519.375,
-    "duration": 0.75
-  },
-  {
-    "time": 520.125,
-    "duration": 1.875
-  },
-  {
-    "time": 523.125,
-    "duration": 3.375
-  },
-  {
-    "time": 527.625,
-    "duration": 1.875
-  },
-  {
-    "time": 529.875,
-    "duration": 1.5
-  },
-  {
-    "time": 532.1125000000001,
-    "duration": 1.5124999999999318
-  },
-  {
-    "time": 534.0,
-    "duration": 0.734375
-  },
-  {
-    "time": 534.7328125,
-    "duration": 1.8296874999999773
-  },
-  {
-    "time": 537.0,
-    "duration": 2.625
-  },
-  {
-    "time": 539.625,
-    "duration": 3.1875
-  },
-  {
-    "time": 546.0,
-    "duration": 3.75
-  },
-  {
-    "time": 566.25,
-    "duration": 3.0
-  },
-  {
-    "time": 570.0,
-    "duration": 1.125
-  },
-  {
-    "time": 571.125,
-    "duration": 2.628125000000068
-  },
-  {
-    "time": 573.75,
-    "duration": 2.9671875000000227
-  },
-  {
-    "time": 582.375,
-    "duration": 3.0
-  },
-  {
-    "time": 618.0,
-    "duration": 4.5
-  },
-  {
-    "time": 16.5,
-    "duration": 0.375
-  },
-  {
-    "time": 17.25,
-    "duration": 0.375
-  },
-  {
-    "time": 18.0,
-    "duration": 0.375
-  },
-  {
-    "time": 18.75,
-    "duration": 0.375
-  },
-  {
-    "time": 19.5,
-    "duration": 0.375
-  },
-  {
-    "time": 20.25,
-    "duration": 0.375
-  },
-  {
-    "time": 21.0,
-    "duration": 0.375
-  },
-  {
-    "time": 21.75,
-    "duration": 0.375
-  },
-  {
-    "time": 22.5,
-    "duration": 0.375
-  },
-  {
-    "time": 23.25,
-    "duration": 0.375
-  },
-  {
-    "time": 24.0,
-    "duration": 0.375
-  },
-  {
-    "time": 24.75,
-    "duration": 0.375
-  },
-  {
-    "time": 25.5,
-    "duration": 0.375
-  },
-  {
-    "time": 26.25,
-    "duration": 0.375
-  },
-  {
-    "time": 27.0,
-    "duration": 0.375
-  },
-  {
-    "time": 27.75,
-    "duration": 0.375
-  },
-  {
-    "time": 28.5,
-    "duration": 0.375
-  },
-  {
-    "time": 29.25,
-    "duration": 0.375
-  },
-  {
-    "time": 30.0,
-    "duration": 0.375
-  },
-  {
-    "time": 30.75,
-    "duration": 0.375
-  },
-  {
-    "time": 31.5,
-    "duration": 0.375
-  },
-  {
-    "time": 32.25,
-    "duration": 0.375
-  },
-  {
-    "time": 33.0,
-    "duration": 0.375
-  },
-  {
-    "time": 33.75,
-    "duration": 0.375
-  },
-  {
-    "time": 34.5,
-    "duration": 0.375
-  },
-  {
-    "time": 35.25,
-    "duration": 0.375
-  },
-  {
-    "time": 36.0,
-    "duration": 0.375
-  },
-  {
-    "time": 36.75,
-    "duration": 0.375
-  },
-  {
-    "time": 37.5,
-    "duration": 0.375
-  },
-  {
-    "time": 38.25,
-    "duration": 0.375
-  },
-  {
-    "time": 39.0,
-    "duration": 0.375
-  },
-  {
-    "time": 39.75,
-    "duration": 0.375
-  },
-  {
-    "time": 40.5,
-    "duration": 0.375
-  },
-  {
-    "time": 41.25,
-    "duration": 0.375
-  },
-  {
-    "time": 42.0,
-    "duration": 0.3125
-  },
-  {
-    "time": 42.375,
-    "duration": 0.375
-  },
-  {
-    "time": 43.125,
-    "duration": 0.375
-  },
-  {
-    "time": 43.875,
-    "duration": 0.375
-  },
-  {
-    "time": 44.625,
-    "duration": 0.375
-  },
-  {
-    "time": 45.375,
-    "duration": 0.375
-  },
-  {
-    "time": 46.125,
-    "duration": 0.375
-  },
-  {
-    "time": 46.875,
-    "duration": 0.375
-  },
-  {
-    "time": 47.625,
-    "duration": 0.375
-  },
-  {
-    "time": 48.375,
-    "duration": 0.375
-  },
-  {
-    "time": 49.125,
-    "duration": 0.375
-  },
-  {
-    "time": 49.875,
-    "duration": 0.375
-  },
-  {
     "time": 123.0,
     "duration": 0.1875
   },
@@ -962,10 +390,6 @@
   {
     "time": 125.25,
     "duration": 0.1875
-  },
-  {
-    "time": 126.0,
-    "duration": 0.375
   },
   {
     "time": 126.75,
@@ -1276,6 +700,146 @@
     "duration": 0.375
   },
   {
+    "time": 189.0,
+    "duration": 3.75
+  },
+  {
+    "time": 198.0,
+    "duration": 3.75
+  },
+  {
+    "time": 203.25,
+    "duration": 3.75
+  },
+  {
+    "time": 208.5,
+    "duration": 3.75
+  },
+  {
+    "time": 214.5,
+    "duration": 3.75
+  },
+  {
+    "time": 221.25,
+    "duration": 3.75
+  },
+  {
+    "time": 226.5,
+    "duration": 4.5
+  },
+  {
+    "time": 235.5,
+    "duration": 4.5
+  },
+  {
+    "time": 242.25,
+    "duration": 3.375
+  },
+  {
+    "time": 246.0,
+    "duration": 2.25
+  },
+  {
+    "time": 248.25,
+    "duration": 2.0625
+  },
+  {
+    "time": 251.25,
+    "duration": 2.0625
+  },
+  {
+    "time": 253.5,
+    "duration": 1.5
+  },
+  {
+    "time": 255.0,
+    "duration": 0.9375
+  },
+  {
+    "time": 255.75,
+    "duration": 1.5
+  },
+  {
+    "time": 257.25,
+    "duration": 1.5
+  },
+  {
+    "time": 258.75,
+    "duration": 2.25
+  },
+  {
+    "time": 261.0,
+    "duration": 0.125
+  },
+  {
+    "time": 261.25,
+    "duration": 0.11562500000002274
+  },
+  {
+    "time": 261.5,
+    "duration": 0.11250000000001137
+  },
+  {
+    "time": 261.75,
+    "duration": 0.1343750000000341
+  },
+  {
+    "time": 262.0,
+    "duration": 0.11406249999998863
+  },
+  {
+    "time": 262.25,
+    "duration": 0.11562500000002274
+  },
+  {
+    "time": 262.5,
+    "duration": 0.12812500000001137
+  },
+  {
+    "time": 262.75,
+    "duration": 0.1109375000000341
+  },
+  {
+    "time": 263.0,
+    "duration": 0.10781250000002274
+  },
+  {
+    "time": 263.25,
+    "duration": 0.12187499999998863
+  },
+  {
+    "time": 263.5,
+    "duration": 0.1187500000000341
+  },
+  {
+    "time": 263.75,
+    "duration": 0.10624999999998863
+  },
+  {
+    "time": 264.0,
+    "duration": 0.125
+  },
+  {
+    "time": 264.25,
+    "duration": 0.11406249999998863
+  },
+  {
+    "time": 264.5,
+    "duration": 0.10624999999998863
+  },
+  {
+    "time": 264.75,
+    "duration": 0.1109375000000341
+  },
+  {
+    "time": 265.0,
+    "duration": 0.11406249999998863
+  },
+  {
+    "time": 265.25,
+    "duration": 0.10624999999998863
+  },
+  {
     "time": 267.75,
     "duration": 0.15625
   },
@@ -1440,6 +1004,86 @@
     "duration": 0.140625
   },
   {
+    "time": 302.25,
+    "duration": 3.0
+  },
+  {
+    "time": 306.0,
+    "duration": 3.0
+  },
+  {
+    "time": 309.75,
+    "duration": 3.0
+  },
+  {
+    "time": 313.5,
+    "duration": 3.0
+  },
+  {
+    "time": 317.25,
+    "duration": 3.0
+  },
+  {
+    "time": 321.0,
+    "duration": 3.0
+  },
+  {
+    "time": 324.75,
+    "duration": 3.0
+  },
+  {
+    "time": 328.5,
+    "duration": 3.0
+  },
+  {
+    "time": 332.25,
+    "duration": 3.0
+  },
+  {
+    "time": 336.0,
+    "duration": 3.0
+  },
+  {
+    "time": 339.75,
+    "duration": 3.0
+  },
+  {
+    "time": 343.5,
+    "duration": 3.0
+  },
+  {
+    "time": 347.25,
+    "duration": 3.0
+  },
+  {
+    "time": 351.0,
+    "duration": 3.0
+  },
+  {
+    "time": 354.75,
+    "duration": 3.0
+  },
+  {
+    "time": 358.5,
+    "duration": 3.0
+  },
+  {
+    "time": 362.25,
+    "duration": 3.0
+  },
+  {
+    "time": 366.0,
+    "duration": 3.0
+  },
+  {
+    "time": 375.0,
+    "duration": 6.0
+  },
+  {
+    "time": 381.0,
+    "duration": 4.5
+  },
+  {
     "time": 385.875,
     "duration": 0.375
   },
@@ -1454,6 +1098,14 @@
   {
     "time": 388.125,
     "duration": 0.375
+  },
+  {
+    "time": 389.25,
+    "duration": 3.75
+  },
+  {
+    "time": 393.0,
+    "duration": 2.25
   },
   {
     "time": 396.0,
@@ -1510,5 +1162,353 @@
   {
     "time": 400.875,
     "duration": 0.1875
+  },
+  {
+    "time": 408.75,
+    "duration": 0.5625
+  },
+  {
+    "time": 409.21875,
+    "duration": 0.546875
+  },
+  {
+    "time": 409.6875,
+    "duration": 0.5625
+  },
+  {
+    "time": 410.1875,
+    "duration": 0.375
+  },
+  {
+    "time": 410.5625,
+    "duration": 0.375
+  },
+  {
+    "time": 410.921875,
+    "duration": 0.375
+  },
+  {
+    "time": 411.25,
+    "duration": 1.25
+  },
+  {
+    "time": 414.0,
+    "duration": 0.375
+  },
+  {
+    "time": 414.3125,
+    "duration": 0.375
+  },
+  {
+    "time": 414.625,
+    "duration": 0.625
+  },
+  {
+    "time": 415.0625,
+    "duration": 0.625
+  },
+  {
+    "time": 415.625,
+    "duration": 0.625
+  },
+  {
+    "time": 416.1875,
+    "duration": 2.3125
+  },
+  {
+    "time": 426.375,
+    "duration": 2.0625
+  },
+  {
+    "time": 432.75,
+    "duration": 3.75
+  },
+  {
+    "time": 436.5,
+    "duration": 6.0
+  },
+  {
+    "time": 448.125,
+    "duration": 3.0
+  },
+  {
+    "time": 459.0,
+    "duration": 0.375
+  },
+  {
+    "time": 459.3125,
+    "duration": 0.375
+  },
+  {
+    "time": 459.625,
+    "duration": 0.625
+  },
+  {
+    "time": 460.0625,
+    "duration": 0.625
+  },
+  {
+    "time": 460.625,
+    "duration": 0.625
+  },
+  {
+    "time": 461.1875,
+    "duration": 0.75
+  },
+  {
+    "time": 461.75,
+    "duration": 1.3125
+  },
+  {
+    "time": 463.5,
+    "duration": 0.75
+  },
+  {
+    "time": 464.0625,
+    "duration": 0.75
+  },
+  {
+    "time": 464.625,
+    "duration": 0.75
+  },
+  {
+    "time": 465.1875,
+    "duration": 0.75
+  },
+  {
+    "time": 465.9375,
+    "duration": 0.75
+  },
+  {
+    "time": 466.5,
+    "duration": 0.75
+  },
+  {
+    "time": 467.0625,
+    "duration": 0.75
+  },
+  {
+    "time": 468.000000001,
+    "duration": 0.125
+  },
+  {
+    "time": 468.25,
+    "duration": 0.11562500000002274
+  },
+  {
+    "time": 468.5,
+    "duration": 0.11250000000001137
+  },
+  {
+    "time": 468.75,
+    "duration": 0.1343750000000341
+  },
+  {
+    "time": 469.0,
+    "duration": 0.11406250000004547
+  },
+  {
+    "time": 469.25,
+    "duration": 0.11562500000002274
+  },
+  {
+    "time": 469.5,
+    "duration": 0.12812500000001137
+  },
+  {
+    "time": 469.75,
+    "duration": 0.1109375000000341
+  },
+  {
+    "time": 470.0,
+    "duration": 0.10781250000002274
+  },
+  {
+    "time": 470.25,
+    "duration": 0.12187500000004547
+  },
+  {
+    "time": 470.5,
+    "duration": 0.1187500000000341
+  },
+  {
+    "time": 470.75,
+    "duration": 0.10625000000004547
+  },
+  {
+    "time": 471.0,
+    "duration": 0.125
+  },
+  {
+    "time": 471.25,
+    "duration": 0.11406250000004547
+  },
+  {
+    "time": 471.5,
+    "duration": 0.10625000000004547
+  },
+  {
+    "time": 471.75,
+    "duration": 0.1109375000000341
+  },
+  {
+    "time": 472.0,
+    "duration": 0.11406250000004547
+  },
+  {
+    "time": 472.25,
+    "duration": 0.10625000000004547
+  },
+  {
+    "time": 472.5,
+    "duration": 0.1171875
+  },
+  {
+    "time": 472.75,
+    "duration": 0.11250000000001137
+  },
+  {
+    "time": 473.0,
+    "duration": 0.1031250000000341
+  },
+  {
+    "time": 480.75,
+    "duration": 2.25
+  },
+  {
+    "time": 483.75,
+    "duration": 2.25
+  },
+  {
+    "time": 486.75,
+    "duration": 2.25
+  },
+  {
+    "time": 489.75,
+    "duration": 2.25
+  },
+  {
+    "time": 492.75,
+    "duration": 2.25
+  },
+  {
+    "time": 495.75,
+    "duration": 1.5
+  },
+  {
+    "time": 497.625,
+    "duration": 1.125
+  },
+  {
+    "time": 504.0,
+    "duration": 0.75
+  },
+  {
+    "time": 504.75,
+    "duration": 1.6859375000000227
+  },
+  {
+    "time": 508.1328125,
+    "duration": 0.7515625000000341
+  },
+  {
+    "time": 508.8671875,
+    "duration": 0.7578125
+  },
+  {
+    "time": 509.62187500000005,
+    "duration": 0.7531249999999545
+  },
+  {
+    "time": 510.375,
+    "duration": 2.25
+  },
+  {
+    "time": 513.75,
+    "duration": 0.75
+  },
+  {
+    "time": 514.5,
+    "duration": 1.875
+  },
+  {
+    "time": 516.375,
+    "duration": 1.5
+  },
+  {
+    "time": 518.615625,
+    "duration": 0.7593749999999773
+  },
+  {
+    "time": 519.375,
+    "duration": 0.75
+  },
+  {
+    "time": 520.125,
+    "duration": 1.875
+  },
+  {
+    "time": 523.125,
+    "duration": 3.375
+  },
+  {
+    "time": 527.625,
+    "duration": 1.875
+  },
+  {
+    "time": 529.875,
+    "duration": 1.5
+  },
+  {
+    "time": 532.1125000000001,
+    "duration": 1.5124999999999318
+  },
+  {
+    "time": 534.0,
+    "duration": 0.734375
+  },
+  {
+    "time": 534.7328125,
+    "duration": 1.8296874999999773
+  },
+  {
+    "time": 537.0,
+    "duration": 2.625
+  },
+  {
+    "time": 539.625,
+    "duration": 3.1875
+  },
+  {
+    "time": 546.0,
+    "duration": 3.75
+  },
+  {
+    "time": 550.4960000001,
+    "duration": 0.09375
+  },
+  {
+    "time": 566.25,
+    "duration": 3.0
+  },
+  {
+    "time": 570.0,
+    "duration": 1.125
+  },
+  {
+    "time": 571.125,
+    "duration": 2.628125000000068
+  },
+  {
+    "time": 573.75,
+    "duration": 2.9671875000000227
+  },
+  {
+    "time": 582.375,
+    "duration": 3.0
+  },
+  {
+    "time": 618.0,
+    "duration": 4.5
   }
 ]

@@ -1,5 +1,5 @@
-let CAPTURE_VIDEO = true;
-let CAPTURE_AUDIO = true;
+let CAPTURE_VIDEO = false;
+let CAPTURE_AUDIO = false;
 
 let recorder;
 let chunks;
