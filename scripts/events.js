@@ -168,11 +168,18 @@ let EVENTS = [
     endTime: 669,
     material: "fixed"
   },
+  {
+    idx: 24,
+    type: "sleep",
+    startTime: 669,
+    endTime: 684,
+    material: "fixed"
+  },
 ]
 let EVENTS_WITH_DURATION;
 let EVENT_COLORS;
 let NO_NOTES_EVENTS;
-let EVENTS_CHANGES_TO_IGNORE = [0, 1, 2, 9, 10, 13, 14, 20, 21];
+let EVENTS_CHANGES_TO_IGNORE = [0, 1, 2, 9, 10, 13, 14, 20, 21, 24];
 
 let headEvent;
 let lastEvent;
@@ -232,7 +239,6 @@ function shouldNotPlayNote(playTime) {
         if (playTime > NO_NOTES_EVENTS[i].startTime && playTime <= NO_NOTES_EVENTS[i].endTime) {
           // play first attack in 3rd and 4th nappy
           if (NO_NOTES_EVENTS[i].idx == 18 || NO_NOTES_EVENTS[i].idx == 22) {
-            console.log("heyyy");
             if (playTime < NO_NOTES_EVENTS[i].startTime + 0.1) return false;
           }
             
@@ -316,4 +322,28 @@ function drawEventChanges(currentTime) {
 
 function drawBackground() {
   background(EVENT_COLORS[currentEvent.type]);
+}
+
+function getEventFromNoteStart(noteStart) {
+  if (noteStart > currentEvent.startTime && noteStart <= currentEvent.endTime) {
+    return currentEvent;
+  }
+
+  if (headEvent < EVENTS_WITH_DURATION.length - 1) {
+    let nextEvent = EVENTS_WITH_DURATION[headEvent + 1];
+
+    if (noteStart > nextEvent.startTime) {
+      return nextEvent;
+    }
+  }
+
+  if (headEvent > 0) {
+    let lastEvent = EVENTS_WITH_DURATION[headEvent - 1];
+
+    if (noteStart <= lastEvent.endTime) {
+      return lastEvent;
+    }
+  }
+
+  return currentEvent;
 }

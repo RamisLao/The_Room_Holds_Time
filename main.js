@@ -54,15 +54,15 @@ function draw() {
   maybeDrawPreEffect(t);
   
   drawEventChanges(t);
-  drawTimerDisplay(t);
-
+  
   drawNotes(headFlute, notesFlute, t, activeNotesFlute, "flute");
   drawNotes(headClarinet, notesClarinet, t, activeNotesClarinet, "clarinet");
   drawNotes(headDb, notesDb, t, activeNotesDb, "db");
   
   drawMetronome(t);
-
+  
   maybeDrawPostEffect(t);
+  drawTimerDisplay(t);
 }
 
 function mousePressed() {

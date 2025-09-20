@@ -164,9 +164,8 @@ function activationPointColorTimeline(t) {
   }
 }
 
-// Smooth easing for natural eyelid motion
-function easeInOutQuad(t) {
-  return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+function easeInOutQuad(x) {
+  return x < 0.5 ? 2 * x * x : 1 - pow(-2 * x + 2, 2) / 2;
 }
 
 function drawStars() {

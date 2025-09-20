@@ -15,7 +15,7 @@ function startTimer() {
 function drawTimerDisplay(currentTime) {
     noStroke();
     push();
-    fill(TIMER_BG_COLOR);
+    specifyFillColorForTimer();
     rectMode(CORNER);
     rect(800, 50, width - 1600, 100, 10);
     
@@ -33,4 +33,22 @@ function drawTimerDisplay(currentTime) {
     setMainFont();
     text(timeString, width / 2, 85);
     pop();
+}
+
+function specifyFillColorForTimer() {
+  if (currentEvent.type == "sleep") {
+    fill(DARK_GRAY);
+  }
+  else if (currentEvent.type == "wake") {
+    fill(DARK_GRAY);
+  }
+  else if (currentEvent.type == "feed") {
+    fill(DARK_BLUE);
+  }
+  else if (currentEvent.type == "nappy") {
+    fill(DARK_BLUE);
+  }
+  else if (currentEvent.type == "empty") {
+    fill(DARK_GRAY);
+  }
 }

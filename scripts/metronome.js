@@ -3,7 +3,8 @@ let BPM = 80;
 let BASE_SIZE_WIDTH = 600;
 let BASE_SIZE_HEIGHT = 200;
 let PULSE_SIZE = 100;
-let METRONOME_STROKE_WEIGHT = 3;
+let METRONOME_STROKE_WEIGHT = 0;
+let METRONOME_FADE_OUT_DURATION = 8000;
 
 let BASE_SIZE_DIAMETER;
 let BEAT_INTERVAL; // seconds per beat
@@ -13,6 +14,8 @@ let METRONOME_X_POS;
 let METRONOME_Y_POS;
 
 let lastBeatTime = 0;
+let metronomeFadeOutHasStarted = false;
+let metronomeFadeOutStartTime;
 
 function setupMetronome() {
   BASE_SIZE_DIAMETER = height;
@@ -24,33 +27,62 @@ function setupMetronome() {
 }
 
 function drawMetronome(t) {
-  specifyStrokeColorForMetronome();
-  strokeWeight(METRONOME_STROKE_WEIGHT);
+  //strokeWeight(METRONOME_STROKE_WEIGHT);
   // Fractional position within the beat
   let beatPhase = (t % BEAT_INTERVAL) / BEAT_INTERVAL;
   
   // Pulse shape: exponential decay within each beat
   let sizeOffset = PULSE_SIZE * exp(-5 * beatPhase);
   let col = lerpColor(METRONOME_PULSE_COLOR, METRONOME_BASE_COLOR, beatPhase);
-
-  fill(col);
+  
+  specifyStrokeAndFillForMetronome(col);
   ellipse(width + 300, height / 2, BASE_SIZE_DIAMETER + sizeOffset);
 }
 
-function specifyStrokeColorForMetronome() {
+function specifyStrokeAndFillForMetronome(col) {
+  if (currentEvent.idx == 24) {
+    if (!metronomeFadeOutHasStarted) {
+      metronomeFadeOutHasStarted = true;
+      metronomeFadeOutStartTime = millis();
+    }
+    fadeOutMetronome(col);
+    return;
+  }
+
+  fill(col);
   if (currentEvent.type == "sleep") {
-    stroke(DARK_GRAY);
+    stroke(WHITE);
+    strokeWeight(10);
   }
   else if (currentEvent.type == "wake") {
-    stroke(DARK_GRAY);
+    stroke(WHITE);
+    strokeWeight(10);
   }
   else if (currentEvent.type == "feed") {
-    stroke(DARK_BLUE);
+    stroke(WHITE);
+    strokeWeight(0);
   }
   else if (currentEvent.type == "nappy") {
     stroke(DARK_BLUE);
+    strokeWeight(0);
   }
   else if (currentEvent.type == "empty") {
     stroke(DARK_BLUE);
+    strokeWeight(0);
   }
+}
+
+function fadeOutMetronome(col) {
+  // How far along are we? (0 → 1 over 8 seconds)
+  let elapsed = millis() - metronomeFadeOutStartTime;
+  let progress = constrain(elapsed / METRONOME_FADE_OUT_DURATION, 0, 1);
+
+  // Fade alpha (255 → 0)
+  let alpha = lerp(255, 0, progress);
+
+  // Apply fading stroke and fill
+  stroke(255, 255, 255, alpha);  // RGBA with alpha
+  strokeWeight(10);
+  col.setAlpha(alpha);
+  fill(col);
 }
