@@ -63,11 +63,18 @@ function draw() {
   
   maybeDrawPostEffect(t);
   drawTimerDisplay(t);
+
+  if (!fadeInIsDone) {
+    drawFadeIn();
+  }
+
+  maybeDrawFadeOut(t);
 }
 
 function mousePressed() {
   if (!isAudioStarted) {
     playAudios();
+    setupFadeIn();
   }
 
   if (!isTimerRunning) {

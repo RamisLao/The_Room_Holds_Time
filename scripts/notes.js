@@ -193,13 +193,12 @@ function drawAnimatedNote(
     tailColor   = activeTailColor;
   }
 
-  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, true), noteStart;
+  drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, true, noteStart);
 }
 
 function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggle = false, noteStart) {  
   fill(tailColor[0], tailColor[1], tailColor[2], TAIL_ALPHA);
-  specifyStrokeColorForNotes(noteStart);
-  strokeWeight(NOTES_STROKE_WEIGHT);
+  specifyStrokeForNotes(noteStart);
   
   if (wriggle) {
     let segments = 12; // smoothness
@@ -246,23 +245,28 @@ function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggl
   ellipse(x, y, scaledSize, scaledSize);
 }
 
-function specifyStrokeColorForNotes(noteStart) {
+function specifyStrokeForNotes(noteStart) {
 
   let event = getEventFromNoteStart(noteStart);
 
   if (event.type == "sleep") {
-    stroke(WHITE);
+    stroke([255, 255, 255, 150]);
+    strokeWeight(NOTES_STROKE_WEIGHT);
   }
   else if (event.type == "wake") {
-    stroke(WHITE);
+    stroke([255, 255, 255, 150]);
+    strokeWeight(NOTES_STROKE_WEIGHT);
   }
   else if (event.type == "feed") {
-    stroke(WHITE);
+    stroke(DARK_BLUE);
+    strokeWeight(0);
   }
   else if (event.type == "nappy") {
     stroke(WHITE);
+    strokeWeight(0);
   }
   else if (event.type == "empty") {
     stroke(DARK_BLUE);
+    strokeWeight(0);
   }
 }

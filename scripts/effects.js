@@ -10,6 +10,9 @@ let NUM_STARS = 150;
 let BASE_STAR_SIZE_MIN = 0.01;
 let BASE_STAR_SIZE_MAX = 0.05;
 
+let FADE_IN_DURATION = 2000;
+let FADE_OUT_DURATION = 2000;
+
 let stars;
 let staticNoiseIsActive;
 let smoothNoiseIsActive;
@@ -17,10 +20,16 @@ let starsIsActive;
 let wakeUpIsActive;
 let wakingUpStartingTime;
 let zOff = 0;
+let fadeInStartTime;
+let fadeInIsDone;
+let fadeOutStartTime;
+let fadeOutHasStarted;
 
 function setupEffects() {
   EYE_COLOR = WHITE;
   stars = [];
+  fadeInIsDone = false;
+  fadeOutHasStarted = false;
 
   //Loop through however many stars you want
 	for (i = 0; i < NUM_STARS; i++){
@@ -59,6 +68,41 @@ function maybeDrawPostEffect(t) {
 
   if (smoothNoiseIsActive) {
     drawSmoothNoise();
+  }
+}
+
+function setupFadeIn() {
+  fadeInStartTime = millis();
+}
+
+function drawFadeIn() {
+  let elapsed = millis() - fadeInStartTime;
+  let progress = constrain(elapsed / FADE_IN_DURATION, 0, 1);
+
+  let alpha = lerp(255, 0, progress);
+
+  fill([0, 0, 0, alpha]);
+  rect(0, 0, width, height);
+
+  if (alpha == 1) {
+    fadeInIsDone = true;
+  }
+}
+
+function maybeDrawFadeOut(t) {
+  if (t >= 686) {
+    if (!fadeOutHasStarted) {
+      fadeOutStartTime = millis();
+      fadeOutHasStarted = true;
+    }
+
+    let elapsed = millis() - fadeOutStartTime;
+    let progress = constrain(elapsed / FADE_OUT_DURATION, 0, 1);
+
+    let alpha = lerp(0, 255, progress);
+
+    fill([0, 0, 0, alpha]);
+    rect(0, 0, width, height);
   }
 }
 

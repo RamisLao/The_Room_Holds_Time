@@ -137,20 +137,20 @@ let EVENTS = [
     idx: 19,
     type: "sleep",
     startTime: 473.248,
-    endTime: 490.248,
+    endTime: 491.588,
     material: "fixed"
   },
   {
     idx: 20,
     type: "wake",
-    startTime: 490.248,
-    endTime: 500.248,
+    startTime: 491.588,
+    endTime: 501.588,
     material: "fixed"
   },
   {
     idx: 21,
     type: "empty",
-    startTime: 500.248,
+    startTime: 501.588,
     endTime: 550.496,
     material: "fixed"
   },
@@ -344,6 +344,4 @@ function getEventFromNoteStart(noteStart) {
       return lastEvent;
     }
   }
-
-  return currentEvent;
 }

@@ -51,11 +51,11 @@ function specifyStrokeAndFillForMetronome(col) {
 
   fill(col);
   if (currentEvent.type == "sleep") {
-    stroke(WHITE);
+    stroke([255, 255, 255, 150]);
     strokeWeight(10);
   }
   else if (currentEvent.type == "wake") {
-    stroke(WHITE);
+    stroke([255, 255, 255, 150]);
     strokeWeight(10);
   }
   else if (currentEvent.type == "feed") {
