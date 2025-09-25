@@ -25,7 +25,10 @@ function setupCapturer() {
         });
     }
 
-    recorder = new MediaRecorder(videoStream);
+    recorder = new MediaRecorder(videoStream, {
+        mimeType: 'video/webm;codecs=vp9',
+        videoBitsPerSecond: 14_000_000 // increase bitrate for 4K
+    });
     recorder.ondataavailable = e => {
         if (e.data.size) chunks.push(e.data);
     };
@@ -54,3 +57,64 @@ function exportVideo(e) {
     a.click();
     URL.revokeObjectURL(a.href);
 }
+
+// let CAPTURE_VIDEO = true;
+// let CAPTURE_AUDIO = true;
+
+// let recorder;
+// let fileHandle;
+// let writable;
+// let isCapturing = false;
+
+// async function setupCapturer() {
+//   if (!CAPTURE_VIDEO) return;
+
+//   const canvas = document.querySelector('canvas');
+//   const videoStream = canvas.captureStream(30);
+
+//   if (CAPTURE_AUDIO) {
+//     const audioDest = getAudioContext().createMediaStreamDestination();
+//     AUDIO_FULL_PIECE.disconnect();
+//     AUDIO_FULL_PIECE.connect(audioDest);
+
+//     audioDest.stream.getAudioTracks().forEach(track => {
+//       videoStream.addTrack(track);
+//     });
+//   }
+
+//   // Ask user where to save
+//   fileHandle = await window.showSaveFilePicker({
+//     suggestedName: 'animation_with_audio.webm',
+//     types: [{ description: 'WebM video', accept: { 'video/webm': ['.webm'] } }]
+//   });
+
+//   writable = await fileHandle.createWritable();
+
+//   recorder = new MediaRecorder(videoStream, {
+//     mimeType: 'video/webm;codecs=vp9',
+//     videoBitsPerSecond: 20_000_000 // reduce for stability
+//   });
+
+//   recorder.ondataavailable = async e => {
+//     if (e.data && e.data.size > 0) {
+//       await writable.write(e.data); // append chunk directly to disk
+//     }
+//   };
+
+//   recorder.onstop = async () => {
+//     await writable.close();
+//     console.log('Recording saved successfully.');
+//   };
+// }
+
+// function startCapturing() {
+//   if (!CAPTURE_VIDEO) return;
+//   isCapturing = true;
+//   recorder.start(5000); // request ~5s chunks, but they go straight to file
+// }
+
+// function stopCapturing() {
+//   if (!CAPTURE_VIDEO) return;
+//   isCapturing = false;
+//   recorder.stop(); // closes the file properly
+// }

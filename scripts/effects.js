@@ -1,4 +1,4 @@
-let NOISE_RESOLUTION = 12;
+let NOISE_RESOLUTION = 24;
 let SMOOTH_NOISE_SCALE = 0.02;
 let SMOOTH_NOISE_SPEED = 0.01;
 let SMOOTH_NOISE_ALPHA = 80;
@@ -112,7 +112,7 @@ function drawStaticNoise() {
     for (let y = 0; y < height; y += NOISE_RESOLUTION) {
       let val = random(255);
       fill(val, 40); // semi-transparent
-      rect(x, y, 8, 8); // coarse static
+      rect(x, y, 16, 16); // coarse static
     }
   }
   stroke(WHITE);
@@ -231,7 +231,7 @@ function drawStars() {
 		// Also, choose a random size fore this frame. The random size 
 		// is what gives us the glittery effect.
 		
-		ellipse(x,y,random(1,10),random(1,10));
+		ellipse(x,y,random(2.5,25),random(2.5,25));
 	}
 	//End of stars loop
 }

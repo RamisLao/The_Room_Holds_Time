@@ -172,7 +172,7 @@ let EVENTS = [
     idx: 24,
     type: "sleep",
     startTime: 669,
-    endTime: 684,
+    endTime: 688,
     material: "fixed"
   },
 ]

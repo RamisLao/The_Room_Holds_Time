@@ -1,3 +1,4 @@
+let INTRO_TEXT_SIZE = 120;
 
 function preload() {
   loadFlute();
@@ -8,7 +9,8 @@ function preload() {
 }
 
 function setup() {
-  createCanvas(1920, 1080);
+  pixelDensity(1);
+  createCanvas(3840, 2160);
   textAlign(CENTER, CENTER);
   textSize(32);
 
@@ -27,7 +29,7 @@ function draw() {
   }
   
   let t = AUDIO_FULL_PIECE.currentTime(); // in seconds
-  
+
   updateCurrentEvent(t);
   if (!eventsAreTheSame(lastEvent, currentEvent)) {
     lastEvent = currentEvent;
@@ -42,12 +44,12 @@ function draw() {
   updateAnimationProgress(activeNotesClarinet);
   updateAnimationProgress(activeNotesDb);
 
-  drawBackground();
-  
   if (!isAudioStarted) {
-    drawIntroText();
+    drawWaitingBg();
     return;
   }
+
+  drawBackground();
 
   drawActivationRect(); 
   drawActivationLine();
@@ -86,8 +88,6 @@ function mousePressed() {
   }
 }
 
-function drawIntroText() {
-  fill(255);
-  setMainFont();
-  text("Haz clic en cualquier lugar para comenzar la música", width/2, height/2);
+function drawWaitingBg() {
+  background([0, 0, 0, 255]);
 }

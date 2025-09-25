@@ -1,12 +1,14 @@
 // Notes
-let CIRCLE_SIZE = 50;
+let CIRCLE_SIZE = 110;
 let PROPORTION_ON_MAX_SIZE = 1.5;
-let TAIL_HEIGHT = 40;
+let TAIL_HEIGHT = 70;
 let EXTRA_DURATION = 5;
+let PREVALENCE_AFTER_ACTIVATION_POINT = -10;
 let TAIL_ALPHA = 180;
+let NOTES_STROKE_WEIGHT = 10;
 
 let Y_POS_FLUTE;
-let Y_POS_FLUTE_OFFSET = -250;
+let Y_POS_FLUTE_OFFSET = -500;
 let BASE_CIRCLE_COLOR_FLUTE;
 let BASE_TAIL_COLOR_FLUTE;
 let ACTIVE_CIRCLE_COLOR_FLUTE;
@@ -20,13 +22,11 @@ let ACTIVE_CIRCLE_COLOR_CLARINET;
 let ACTIVE_TAIL_COLOR_CLARINET;
 
 let Y_POS_DB;
-let Y_POS_DB_OFFSET = 250;
+let Y_POS_DB_OFFSET = 500;
 let BASE_CIRCLE_COLOR_DB;
 let BASE_TAIL_COLOR_DB;
 let ACTIVE_CIRCLE_COLOR_DB;
 let ACTIVE_TAIL_COLOR_DB;
-
-let NOTES_STROKE_WEIGHT = 5;
 
 // Flute
 let notesFlute;
@@ -108,7 +108,7 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
     let timeToPlay = n.time - currentTime;
 
     if (timeToPlay > LOOK_AHEAD) break;
-    if (shouldNotPlayNote(n.time) || timeToPlay < -10) continue;
+    if (shouldNotPlayNote(n.time) || timeToPlay < PREVALENCE_AFTER_ACTIVATION_POINT) continue;
 
     // X position of the top left corner of the note
     let x = map(timeToPlay, LOOK_AHEAD, 0, width, ACTIVATION_POINT_POS + ACTIVATION_LINE_WIDTH / 2 + CIRCLE_SIZE / 2);
@@ -203,7 +203,7 @@ function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggl
   if (wriggle) {
     let segments = 12; // smoothness
     let tailLength = width;
-    let tailAmplitude = 5 * scale; // vibration amplitude
+    let tailAmplitude = 10 * scale; // vibration amplitude
     let tailFreq = 0.25; // speed of vibration
 
     beginShape();

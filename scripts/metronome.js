@@ -1,9 +1,6 @@
 // Metronome
 let BPM = 80;
-let BASE_SIZE_WIDTH = 600;
-let BASE_SIZE_HEIGHT = 200;
-let PULSE_SIZE = 100;
-let METRONOME_STROKE_WEIGHT = 0;
+let PULSE_SIZE = 200;
 let METRONOME_FADE_OUT_DURATION = 8000;
 
 let BASE_SIZE_DIAMETER;
@@ -52,11 +49,11 @@ function specifyStrokeAndFillForMetronome(col) {
   fill(col);
   if (currentEvent.type == "sleep") {
     stroke([255, 255, 255, 150]);
-    strokeWeight(10);
+    strokeWeight(20);
   }
   else if (currentEvent.type == "wake") {
     stroke([255, 255, 255, 150]);
-    strokeWeight(10);
+    strokeWeight(20);
   }
   else if (currentEvent.type == "feed") {
     stroke(WHITE);
@@ -82,7 +79,7 @@ function fadeOutMetronome(col) {
 
   // Apply fading stroke and fill
   stroke(255, 255, 255, alpha);  // RGBA with alpha
-  strokeWeight(10);
+  strokeWeight(20);
   col.setAlpha(alpha);
   fill(col);
 }

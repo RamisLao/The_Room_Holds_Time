@@ -1,7 +1,7 @@
 // Activation Point
 let LOOK_AHEAD = 5;
-let ACTIVATION_POINT_POS = 400;
-let ACTIVATION_LINE_WIDTH = 20;
+let ACTIVATION_POINT_POS = 800;
+let ACTIVATION_LINE_WIDTH = 40;
 let BOTTOM_Y_POS = 0;
 let TOP_Y_POS = 0;
 let ACTIVATION_FADE_OUT_DURATION = 8000;
@@ -10,7 +10,7 @@ let activationFadeOutHasStarted = false;
 let activationFadeOutStartTime;
 
 function setupActivationPoint() {
-  
+
 }
 
 function drawActivationRect() {
