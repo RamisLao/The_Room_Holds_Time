@@ -1,3 +1,6 @@
+// The pulse: a huge circle just off the right edge of the canvas, so only its
+// curved edge shows. It swells and brightens on every beat (80 BPM), showing the
+// tempo at a glance.
 // Metronome
 let BPM = 80;
 let PULSE_SIZE = 200;
@@ -29,6 +32,7 @@ function drawMetronome(t) {
   let beatPhase = (t % BEAT_INTERVAL) / BEAT_INTERVAL;
   
   // Pulse shape: exponential decay within each beat
+  // Big right on the beat, shrinking quickly after it.
   let sizeOffset = PULSE_SIZE * exp(-5 * beatPhase);
   let col = lerpColor(METRONOME_PULSE_COLOR, METRONOME_BASE_COLOR, beatPhase);
   

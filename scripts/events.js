@@ -1,3 +1,10 @@
+// The structure of the piece: the sections of a day with a baby, with their
+// start and end times in seconds of the recording.
+//
+//   type      sleep · wake · feed · nappy · empty: sets the colors and effects
+//   material  fixed: written notes, shown on the score
+//             free / polyrhythms: improvised, so their notes are hidden
+//             (see shouldNotPlayNote) and an effect takes their place
 // Events
 let EVENTS = [
   {
@@ -179,13 +186,18 @@ let EVENTS = [
 let EVENTS_WITH_DURATION;
 let EVENT_COLORS;
 let NO_NOTES_EVENTS;
+// Section changes that don't scroll in as a colored wall from the right
+// (see drawEventChanges): the color stays the same, or the section comes right
+// after a wake-up, whose eye-opening effect already makes the transition.
 let EVENTS_CHANGES_TO_IGNORE = [0, 1, 2, 9, 10, 13, 14, 20, 21, 24];
 
+// Index of the current section; only moves forward, like the audio.
 let headEvent;
 let lastEvent;
 let currentEvent;
 let scoreHasEnded;
 
+// Precomputes durations and the list of sections whose notes are hidden.
 function setupEvents() {
     scoreHasEnded = false;
     headEvent = 0;
@@ -213,6 +225,7 @@ function setupEvents() {
     lastEvent = {type: -1, startTime: -1, endTime: -1};
   }
 
+// Moves to the next section once its time has passed; past the last one, the score has ended.
 function updateCurrentEvent(t) {
     let lastHeadEvent = headEvent;
 
@@ -234,6 +247,7 @@ function updateCurrentEvent(t) {
     }
 }
 
+// True for notes inside free or polyrhythm sections, which the musicians improvise.
 function shouldNotPlayNote(playTime) {
     for (let i = 0; i < NO_NOTES_EVENTS.length; i++) {
         if (playTime > NO_NOTES_EVENTS[i].startTime && playTime <= NO_NOTES_EVENTS[i].endTime) {
@@ -253,6 +267,7 @@ function eventsAreTheSame(event1, event2) {
     return event1.type == event2.type && event1.startTime == event2.startTime && event1.endTime == event2.endTime;
 }
 
+// Runs once when a section starts: switches the effects for that section.
 function processNewEvent(newEvent) {
   if (newEvent.type == "sleep") {
     staticNoiseIsActive = false;
@@ -293,6 +308,8 @@ function processNewEvent(newEvent) {
   }
 }
 
+// Upcoming sections scroll in from the right like a wall of their color, so the
+// musicians can see a change coming LOOK_AHEAD seconds ahead.
 function drawEventChanges(currentTime) {
   noStroke();
   for (let i = headEvent; i < EVENTS_WITH_DURATION.length; i++) {
@@ -324,6 +341,8 @@ function drawBackground() {
   background(EVENT_COLORS[currentEvent.type]);
 }
 
+// Which section a note belongs to, to style it. Only checks the current, next
+// and previous sections, since those are the only ones on screen.
 function getEventFromNoteStart(noteStart) {
   if (noteStart > currentEvent.startTime && noteStart <= currentEvent.endTime) {
     return currentEvent;

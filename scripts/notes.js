@@ -1,8 +1,18 @@
+// The notes of the three written parts (flute, clarinet, double bass), one row
+// each. A note is a circle (its start) with a tail whose length is its duration.
+// It scrolls left and is played when the circle reaches the activation line,
+// where it grows, turns orange and its tail wriggles.
+//
+// The note data (json/*.json) is a list of { time, duration } in seconds,
+// exported from the score, so the animation is generated from the music
+// instead of being animated by hand.
 // Notes
 let CIRCLE_SIZE = 110;
 let PROPORTION_ON_MAX_SIZE = 1.5;
 let TAIL_HEIGHT = 70;
+// Seconds a note stays on screen after it ends.
 let EXTRA_DURATION = 5;
+// Notes that started more than 10 s ago are not drawn.
 let PREVALENCE_AFTER_ACTIVATION_POINT = -10;
 let TAIL_ALPHA = 180;
 let NOTES_STROKE_WEIGHT = 10;
@@ -28,6 +38,8 @@ let BASE_TAIL_COLOR_DB;
 let ACTIVE_CIRCLE_COLOR_DB;
 let ACTIVE_TAIL_COLOR_DB;
 
+// For each part: the notes, a "head" index (the first note still on screen)
+// and the notes currently animating after crossing the line.
 // Flute
 let notesFlute;
 let headFlute = 0;
@@ -83,6 +95,9 @@ function setupNotes() {
   Y_POS_DB = height / 2 + Y_POS_DB_OFFSET;
 }
 
+// Moves the head past notes that have left the screen. The notes are sorted by
+// time, so drawing can start at the head and stop at the first note that's
+// too far ahead, instead of walking all of them every frame.
 function updateHeadPointer(head, notes, t) {
   while (
     head < notes.length &&
@@ -94,6 +109,7 @@ function updateHeadPointer(head, notes, t) {
   return head;
 }
 
+// Advances the play animation of notes that crossed the line (10 frames from 0 to 1).
 function updateAnimationProgress(activeNotes) {
   for (let i = 0; i < activeNotes.length; i++) {
     if (activeNotes[i].animationProgress < 1) {
@@ -102,6 +118,8 @@ function updateAnimationProgress(activeNotes) {
   }
 }
 
+// Draws one part. x comes from how far ahead the note is in time: LOOK_AHEAD
+// seconds away is the right edge, 0 seconds is the activation line.
 function drawNotes(head, notes, currentTime, activeNotes, noteType) {
   for (let i = head; i < notes.length; i++) {
     let n = notes[i];
@@ -147,6 +165,7 @@ function drawNotes(head, notes, currentTime, activeNotes, noteType) {
   }
 }
 
+// A note starts its play animation the first frame its circle touches the line.
 function maybeAddNoteToActiveNotes(i, x, activeNotes) {
   let isCrossing = x <= ACTIVATION_POINT_POS && (x + CIRCLE_SIZE/2) >= ACTIVATION_POINT_POS;
     
@@ -165,6 +184,7 @@ function drawRegularNote(x, w, yPosition, circleColor, tailColor, noteStart) {
   drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, false, noteStart);
 }
 
+// A played note: grows then shrinks back, and blends from its base color to orange.
 function drawAnimatedNote(
   x, w, activeNote, yPosition,
   baseCircleColor, baseTailColor,
@@ -196,6 +216,8 @@ function drawAnimatedNote(
   drawNoteWithTail(x, yPosition, w, animationScale, circleColor, tailColor, true, noteStart);
 }
 
+// The tail tapers from the circle to a point. Played notes get a wavy tail
+// built from a sine wave that's strongest near the circle.
 function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggle = false, noteStart) {  
   fill(tailColor[0], tailColor[1], tailColor[2], TAIL_ALPHA);
   specifyStrokeForNotes(noteStart);
@@ -245,6 +267,7 @@ function drawNoteWithTail(x, y, width, scale = 1, circleColor, tailColor, wriggl
   ellipse(x, y, scaledSize, scaledSize);
 }
 
+// An outline that keeps notes readable over dark sections.
 function specifyStrokeForNotes(noteStart) {
 
   let event = getEventFromNoteStart(noteStart);

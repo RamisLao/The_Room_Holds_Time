@@ -1,3 +1,4 @@
+// The font for the timer.
 let MAIN_FONT;
 
 function loadFonts() {

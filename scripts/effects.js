@@ -1,3 +1,9 @@
+// Full-screen effects tied to the sections of the piece:
+//   sleep: twinkling stars          wake: an eye blinking open
+//   feed (free material): soft moving noise
+//   nappy: TV-like static
+// processNewEvent() in events.js switches them on and off.
+// Also the fade in from black at the start and the fade out at the end.
 let NOISE_RESOLUTION = 24;
 let SMOOTH_NOISE_SCALE = 0.02;
 let SMOOTH_NOISE_SPEED = 0.01;
@@ -51,6 +57,7 @@ function setupEffects() {
 	}
 }
 
+// Drawn under the notes.
 function maybeDrawPreEffect(t) {
   if (wakeUpIsActive) {
     drawWakeUp(t);
@@ -61,6 +68,7 @@ function maybeDrawPreEffect(t) {
   }
 }
 
+// Drawn over the notes.
 function maybeDrawPostEffect(t) {
   if (staticNoiseIsActive) {
     drawStaticNoise();
@@ -89,6 +97,7 @@ function drawFadeIn() {
   }
 }
 
+// 686 s: two seconds before the last section ends.
 function maybeDrawFadeOut(t) {
   if (t >= 686) {
     if (!fadeOutHasStarted) {
@@ -139,6 +148,9 @@ function setupWakeUp(t) {
   wakingUpStartingTime = t;
 }
 
+// The "wake" sections: a white eye opens, half closes, then opens wide
+// over WAKING_UP_DURATION seconds, ending in a full-white frame. Uses the
+// music's time, not millis(), so it lines up with the score.
 function drawWakeUp(t) {
   // Progress 0 → 1 over 10 seconds
   let elapsed = t - wakingUpStartingTime;
@@ -212,6 +224,7 @@ function easeInOutQuad(x) {
   return x < 0.5 ? 2 * x * x : 1 - pow(-2 * x + 2, 2) / 2;
 }
 
+// Each star gets a new random size every frame, which makes them twinkle.
 function drawStars() {
   noStroke();
   // Beginning of stars loops

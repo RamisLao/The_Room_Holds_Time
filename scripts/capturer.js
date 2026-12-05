@@ -1,3 +1,9 @@
+// Records the canvas and the audio to a .webm file, which became the video
+// projected at the performances. Turn CAPTURE_VIDEO off to just watch it.
+//
+// The recording runs in real time, so a frame that takes too long to draw at
+// 4K shows up as a glitch in the video. The final video was assembled from
+// the clean parts of several takes.
 let CAPTURE_VIDEO = true;
 let CAPTURE_AUDIO = true;
 
@@ -13,6 +19,8 @@ function setupCapturer() {
     const canvas = document.querySelector('canvas');
     const videoStream = canvas.captureStream(30);
 
+    // Routing the sound into the recording takes it away from the speakers,
+    // so the piece plays silently while it's being captured.
     if (CAPTURE_AUDIO) {
         // Create a MediaStreamDestination from p5.sound's AudioContext
         audioDest = getAudioContext().createMediaStreamDestination();
@@ -49,6 +57,7 @@ function stopCapturing() {
     recorder.stop();
 }
 
+// Runs when the recorder stops: joins the chunks and downloads the video.
 function exportVideo(e) {
     const blob = new Blob(chunks, { type: 'video/webm' });
     const a = document.createElement('a');
@@ -58,6 +67,8 @@ function exportVideo(e) {
     URL.revokeObjectURL(a.href);
 }
 
+// An alternative kept for reference: writes chunks straight to disk with the
+// File System Access API instead of holding the whole 4K video in memory.
 // let CAPTURE_VIDEO = true;
 // let CAPTURE_AUDIO = true;
 
