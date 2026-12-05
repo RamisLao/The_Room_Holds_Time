@@ -2,11 +2,11 @@
 
 An animated score made in p5.js for **The Room Holds Time**, a piece by Mexican composer **Jimena Maldonado** about a day in her life raising her baby, written for flute, clarinet, double bass, piano and percussion.
 
-The animation is projected large behind the musicians while they play. It follows the exact tempo of the recording and works as a shared guide: each musician sees when to come in and how long every note lasts, while the colors and effects carry the mood of each part of the day. It was performed live in **Amsterdam** (by the Esplendor ensemble) and **The Hague**.
+The animation is projected large behind the musicians while they play. It follows the exact tempo of the recording and works as a shared guide: each musician sees when to come in and how long every note lasts, while the colors and effects carry the mood of each part of the day. It was performed live in **Amsterdam**, at the musical laboratory Splendor, and in **The Hague**.
 
 ![The animated score: notes scroll left toward the activation line while the timer and the pulse keep time](docs/preview.gif)
 
-- [The full piece, performed live in Amsterdam](https://youtu.be/mbVAtLoXAUk)
+- [The full piece, performed live at Splendor in Amsterdam](https://youtu.be/mbVAtLoXAUk)
 - [The animation with the MIDI audio used as a guide during development](https://youtu.be/nkBVrR3qonk)
 
 ## How to read the score
