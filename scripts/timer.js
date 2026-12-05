@@ -1,3 +1,5 @@
+// The clock at the top (MM:SS from the start of the piece), so everyone can
+// see where they are in the piece. Positions are for the 4K canvas.
 let TIMER_BG_COLOR;
 let TIMER_FONT_COLOR;
 let TIMER_TEXT_SIZE = 120;

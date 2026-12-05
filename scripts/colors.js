@@ -1,3 +1,4 @@
+// The palette, as [r, g, b] arrays so they can be blended with lerpColorArray().
 let DARK_BLUE = [35, 60, 75];
 let LIGHT_ORANGE = [255, 125, 45];
 let LIGHT_YELLOW = [255, 200, 70];

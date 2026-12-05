@@ -1,5 +1,10 @@
+// The activation line: the vertical bar on the left where notes are "played".
+// Notes reach it exactly at their start time. The area to its left is a solid
+// block whose color follows the current section.
 // Activation Point
+// Seconds of music visible to the right of the line.
 let LOOK_AHEAD = 5;
+// X position of the line, in pixels of the 4K canvas.
 let ACTIVATION_POINT_POS = 800;
 let ACTIVATION_LINE_WIDTH = 40;
 let BOTTOM_Y_POS = 0;
@@ -13,6 +18,7 @@ function setupActivationPoint() {
 
 }
 
+// Event 24 is the closing section: the block fades away instead of changing color.
 function drawActivationRect() {
   noStroke();
 
